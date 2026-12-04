@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 
+import ProjectIdentity from '~/components/astro/ProjectIdentity.astro';
+
 import type { ProjectEntry } from '~/lib/projects';
 
 interface Props {
@@ -35,16 +37,16 @@ const stacks = project.stacks || [];
   }
 
   <div class="p-6 sm:p-7 space-y-3.5">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <ProjectIdentity project={project}>
         <h3
           class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors"
         >
           {project.title}
         </h3>
-      </div>
+      </ProjectIdentity>
       <span class="font-mono text-xs font-semibold tabular-nums text-primary">
-        [{project.year}]
+        {project.year}
       </span>
     </div>
 
@@ -55,7 +57,7 @@ const stacks = project.stacks || [];
     }
 
     <p
-      class="text-xs sm:text-sm leading-relaxed text-muted-foreground text-pretty"
+      class="text-sm leading-relaxed text-muted-foreground text-pretty"
     >
       {project.description}
     </p>
@@ -64,7 +66,7 @@ const stacks = project.stacks || [];
       stacks.length > 0 ? (
         <ul class="flex flex-wrap items-center gap-1.5 pt-1">
           {stacks.map((stack) => (
-            <li class="shrink-0 rounded border border-border/70 bg-background/70 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <li class="shrink-0 rounded border border-border/70 bg-background/70 px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
               {stack}
             </li>
           ))}

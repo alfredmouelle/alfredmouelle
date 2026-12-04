@@ -27,9 +27,9 @@ export interface SiteMetadata {
 
 const metadata: Record<Locale, SiteMetadata> = {
   fr: {
-    title: 'Alfred Mouelle - Développeur Full-Stack',
+    title: 'Alfred Mouelle - Développeur full-stack freelance',
     description:
-      "Portfolio d'Alfred Mouelle, développeur full-stack : projets SaaS, réalisations open source et parcours technique.",
+      'Alfred Mouelle, développeur full-stack freelance : applications web et SaaS sur mesure, reprise de code existant, API et audit technique.',
     keywords: [
       'portfolio développeur full-stack',
       'Alfred Mouelle',
@@ -67,9 +67,9 @@ const metadata: Record<Locale, SiteMetadata> = {
     },
   },
   en: {
-    title: 'Alfred Mouelle - Full-Stack Developer',
+    title: 'Alfred Mouelle - Freelance Full-Stack Developer',
     description:
-      'Portfolio of Alfred Mouelle, full-stack developer: SaaS projects, open-source tools, and engineering background.',
+      'Alfred Mouelle, freelance full-stack developer: custom web apps and SaaS, legacy code takeover, APIs, and technical audits.',
     keywords: [
       'full-stack developer portfolio',
       'Alfred Mouelle',
@@ -116,15 +116,14 @@ export const AppConfig = {
     name: 'Alfred Mouelle',
     url: domain,
     jobTitle: {
-      fr: 'Développeur Full-Stack',
-      en: 'Full-Stack Developer',
+      fr: 'Développeur full-stack freelance',
+      en: 'Freelance Full-Stack Developer',
     } as Record<Locale, string>,
     email: 'alfredmouelle@gmail.com',
     image: '/assets/images/og.webp',
     sameAs: [
       'https://github.com/alfredmouelle',
       'https://www.linkedin.com/in/alfredmouelle',
-      'https://x.com/alfredmouelle',
       'https://comeup.com/@alfredmouelle',
     ],
   },

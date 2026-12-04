@@ -5,21 +5,23 @@ import { LocaleToggle } from '~/components/islands/locale-toggle';
 import { MobileNav } from '~/components/islands/navlinks';
 import { ThemeToggle } from '~/components/islands/theme-toggle';
 
-import { getProjects } from '~/lib/projects';
+import { getHomeSectionIds } from '~/lib/home-sections';
 import { createScopedTranslator, normalizeLocale } from '~/locales';
 
 const locale = normalizeLocale(Astro.currentLocale);
 const t = createScopedTranslator(locale, 'navbar');
 const tTheme = createScopedTranslator(locale, 'theme_toggle');
 
-const showProjects = (await getProjects(locale)).length > 0;
+const anchors = await getHomeSectionIds(locale);
 
 const navLabels = {
-  scholarship: t('links.scholarship'),
-  skills: t('links.skills'),
-  job: t('links.job'),
-  contact: t('links.contact'),
+  services: t('links.services'),
   projects: t('links.projects'),
+  experience: t('links.experience'),
+  testimonials: t('links.testimonials'),
+  process: t('links.process'),
+  faq: t('links.faq'),
+  contact: t('links.contact'),
 };
 
 const localeLabels = {
@@ -66,7 +68,7 @@ const logoSrc = '/assets/logo.svg';
         labels={navLabels}
         homePath={homePath}
         logoSrc={logoSrc}
-        showProjects={showProjects}
+        anchors={anchors}
       />
     </div>
   </nav>

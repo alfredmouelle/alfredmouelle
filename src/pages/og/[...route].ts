@@ -1,32 +1,21 @@
 import { OGImageRoute } from 'astro-og-canvas';
 
-import { getJobSlug, getJobs } from '~/lib/jobs';
 import { getProjectSlug, getProjects } from '~/lib/projects';
 import { LOCALES } from '~/locales';
 
 type OgPage = { title: string; description: string };
 
 // Construit la table { "<locale>/<slug>": { title, description } } pour
-// chaque projet et chaque job, dans toutes les langues.
+// chaque projet, dans toutes les langues.
 const pages: Record<string, OgPage> = {};
 
 for (const locale of LOCALES) {
-  const [projects, jobs] = await Promise.all([
-    getProjects(locale),
-    getJobs(locale),
-  ]);
+  const projects = await getProjects(locale);
 
   for (const project of projects) {
     pages[`${locale}/projects/${getProjectSlug(project)}`] = {
       title: project.data.title,
       description: project.data.description,
-    };
-  }
-
-  for (const job of jobs) {
-    pages[`${locale}/jobs/${getJobSlug(job)}`] = {
-      title: `${job.data.position} · ${job.data.company}`,
-      description: job.data.description,
     };
   }
 }

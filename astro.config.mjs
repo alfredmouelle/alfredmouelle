@@ -26,6 +26,14 @@ export default defineConfig({
   ],
   redirects: {
     '/': '/fr/',
+    ...Object.fromEntries(
+      ['fr', 'en'].flatMap((locale) =>
+        ['aurasoft', 'koree', 'jangolo', 'pinto'].map((slug) => [
+          `/${locale}/jobs/${slug}`,
+          `/${locale}/jobs/#${slug}`,
+        ])
+      )
+    ),
   },
   i18n: {
     defaultLocale: 'fr',

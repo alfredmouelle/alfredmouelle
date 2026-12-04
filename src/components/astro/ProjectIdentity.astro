@@ -1,0 +1,34 @@
+---
+import LogoTile from '~/components/astro/LogoTile.astro';
+
+import type { ProjectEntry } from '~/lib/projects';
+import { getDictionary, normalizeLocale } from '~/locales';
+
+interface Props {
+  project: ProjectEntry['data'];
+}
+
+const { project } = Astro.props;
+const kinds = getDictionary(normalizeLocale(Astro.currentLocale))
+  .section_projects.kinds;
+---
+
+<div class="flex items-center gap-3">
+  <LogoTile name={project.title} logo={project.logo} />
+  <div class="min-w-0 space-y-0.5">
+    <slot />
+    <p class="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
+      <span
+        class:list={[
+          'rounded px-1.5 py-px text-xs font-semibold',
+          project.kind === 'client'
+            ? 'bg-primary/10 text-primary'
+            : 'bg-muted text-foreground',
+        ]}
+      >
+        {kinds[project.kind]}
+      </span>
+      <span>{project.domain}</span>
+    </p>
+  </div>
+</div>

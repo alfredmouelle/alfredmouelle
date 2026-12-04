@@ -1,7 +1,5 @@
 import { Link } from 'react-email';
 
-import type { ContactRequest } from '~/schemas/contact.schema';
-
 import {
   EMAIL_COLORS,
   EmailBlockquote,
@@ -11,16 +9,21 @@ import {
   EmailLayout,
 } from './_components/email-layout';
 
-interface ContactEmailProps extends ContactRequest {}
+interface ContactEmailProps {
+  name: string;
+  email: string;
+  projectType: string;
+  message: string;
+}
 
 export const ContactEmail = ({
   name,
   email,
   message,
-  subject,
+  projectType,
 }: ContactEmailProps) => (
-  <EmailLayout preview={`${name} : ${subject}`}>
-    <EmailHeading kicker="Nouveau message">{subject}</EmailHeading>
+  <EmailLayout preview={`${name} : ${projectType}`}>
+    <EmailHeading kicker="Nouveau message">{projectType}</EmailHeading>
 
     <EmailField label="De">
       <span style={{ color: EMAIL_COLORS.fgStrong, fontWeight: 600 }}>
@@ -45,7 +48,7 @@ export const ContactEmail = ({
     <EmailDivider />
 
     <Link
-      href={`mailto:${email}?subject=Re:%20${encodeURIComponent(subject)}`}
+      href={`mailto:${email}?subject=Re:%20${encodeURIComponent(projectType)}`}
       style={{
         backgroundColor: EMAIL_COLORS.fgStrong,
         borderRadius: 9999,
@@ -68,7 +71,7 @@ export default function ContactEmailPreview() {
     <ContactEmail
       name="Jane Doe"
       email="jane.doe@example.com"
-      subject="Proposition de mission freelance"
+      projectType="Application web / SaaS sur mesure"
       message={
         "Bonjour Alfred,\n\nJ'aurais besoin d'un développeur full-stack pour " +
         'construire un MVP en 6 semaines (Next.js + Postgres). Tu serais ' +

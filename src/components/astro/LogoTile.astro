@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  logo?: ImageMetadata | undefined;
+}
+
+const { name, logo } = Astro.props;
+---
+
+{
+  logo ? (
+    <Image
+      src={logo}
+      alt=""
+      width={64}
+      height={64}
+      class="size-8 shrink-0 rounded object-contain"
+    />
+  ) : (
+    <span
+      aria-hidden="true"
+      class="flex size-8 shrink-0 items-center justify-center rounded bg-muted font-display text-sm font-bold text-foreground"
+    >
+      {name.charAt(0)}
+    </span>
+  )
+}

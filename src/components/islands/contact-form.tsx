@@ -1,5 +1,5 @@
 import { actions } from 'astro:actions';
-import { type ReactElement, useState } from 'react';
+import { type BaseSyntheticEvent, type ReactElement, useState } from 'react';
 import { valibotResolver } from '@hookform/resolvers/valibot';
 import {
   type ControllerRenderProps,
@@ -9,7 +9,12 @@ import {
 } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import { CONTACT_SCHEMA, type ContactRequest } from '~/schemas/contact.schema';
+import {
+  CONTACT_SCHEMA,
+  type ContactRequest,
+  PROJECT_TYPES,
+  type ProjectType,
+} from '~/schemas/contact.schema';
 
 import { Button } from '~/components/ui/button';
 import {
@@ -29,18 +34,29 @@ interface Labels {
   fields: {
     name: string;
     email: string;
-    subject: string;
+    projectType: string;
     message: string;
     submit: string;
   };
-  errors: { name: string; email: string; subject: string; message: string };
-  placeholders: { subject: string; message?: string };
+  errors: {
+    name: string;
+    email: string;
+    projectType: string;
+    message: string;
+  };
+  placeholders: { projectType: string; message: string };
+  projectTypes: Record<ProjectType, string>;
   note?: string;
   messages: { success: string; error: string };
 }
 
 const FIELD_CLASS =
   'rounded border-border/70 bg-card/50 placeholder:text-muted-foreground/50 focus:bg-background focus:not-aria-[invalid=true]:border-primary aria-[invalid=true]:border-destructive';
+
+const CHEVRON_ICON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`;
+
+const SELECT_CLASS =
+  'flex h-11 w-full cursor-pointer items-center appearance-none border supports-[appearance:base-select]:[appearance:base-select] bg-position-[right_0.875rem_center] bg-no-repeat py-2 pr-10 pl-3.5 text-base transition-colors hover:border-ring/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 invalid:text-muted-foreground/50 md:text-sm';
 
 function ContactField<TName extends FieldPath<ContactRequest>>({
   name,
@@ -85,18 +101,27 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const form = useForm<ContactRequest>({
     resolver: valibotResolver(CONTACT_SCHEMA),
-    defaultValues: { name: '', email: '', message: '', subject: '' },
+    defaultValues: { name: '', email: '', message: '' },
   });
 
   const isCraft = variant === 'craft';
 
-  const onSubmit = async (values: ContactRequest) => {
+  const onSubmit = async (
+    values: ContactRequest,
+    event?: BaseSyntheticEvent
+  ) => {
     setSubmitting(true);
     const fd = new FormData();
     fd.set('name', values.name);
     fd.set('email', values.email);
-    fd.set('subject', values.subject);
+    fd.set('projectType', values.projectType);
     fd.set('message', values.message);
+    if (event?.target instanceof HTMLFormElement) {
+      fd.set(
+        'website',
+        String(new FormData(event.target).get('website') ?? '')
+      );
+    }
 
     try {
       const { error } = await actions.contact(fd);
@@ -118,6 +143,7 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
     <Form {...form}>
       <form
         id="contact-form"
+        noValidate
         className={cn('flex flex-col', isCraft ? 'gap-y-5' : 'gap-y-6')}
         onSubmit={form.handleSubmit(onSubmit)}
       >
@@ -140,12 +166,27 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
         </div>
 
         <ContactField
-          name="subject"
-          label={labels.fields.subject}
-          error={labels.errors.subject}
+          name="projectType"
+          label={labels.fields.projectType}
+          error={labels.errors.projectType}
         >
-          {(field) => (
-            <Input placeholder={labels.placeholders.subject} {...field} />
+          {({ className, value, ...field }) => (
+            <select
+              {...field}
+              value={value ?? ''}
+              required
+              className={cn(SELECT_CLASS, className)}
+              style={{ backgroundImage: CHEVRON_ICON }}
+            >
+              <option value="" disabled>
+                {labels.placeholders.projectType}
+              </option>
+              {PROJECT_TYPES.map((type) => (
+                <option key={type} value={type} className="text-foreground">
+                  {labels.projectTypes[type]}
+                </option>
+              ))}
+            </select>
           )}
         </ContactField>
 
@@ -156,12 +197,21 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
         >
           {(field) => (
             <Textarea
-              placeholder={labels.placeholders.message || '...'}
+              placeholder={labels.placeholders.message}
               rows={4}
               {...field}
             />
           )}
         </ContactField>
+
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] size-px opacity-0"
+        />
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
           {labels.note ? (

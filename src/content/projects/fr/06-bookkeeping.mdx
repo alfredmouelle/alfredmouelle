@@ -1,0 +1,69 @@
+---
+title: "AuraTax Bookkeeping"
+description: "Comptabilité web et mobile pour les petites entreprises canadiennes : capture des reçus et relevés, transactions classées par code GIFI, export pour le comptable et création de la déclaration T2 ou CO-17."
+year: 2026
+role: "Lead Developer"
+kind: client
+domain: "Comptabilité"
+logo: ../_assets/logos/auratax.webp
+stacks:
+  - Next.js
+  - TypeScript
+  - Flutter
+  - Riverpod
+  - TanStack Query
+  - AG Grid
+  - SQLite
+url: "https://book.auratax.ca"
+cover: ../_assets/bookkeeping-dashboard.webp
+featured: true
+order: 2
+readTime: 3
+published: true
+meta:
+  keywords:
+    - auratax bookkeeping
+    - aurasoft
+    - comptabilité
+    - tenue de livres
+    - petites entreprises
+    - gifi
+    - t2
+    - co-17
+    - nextjs
+    - flutter
+    - application mobile
+    - canada
+---
+
+# AuraTax Bookkeeping : la comptabilité des petites entreprises, du reçu à la déclaration
+
+## Le produit
+
+**AuraTax Bookkeeping** est la suite comptable d'AuraTax, développée par **AuraSoft SARL** pour les petites entreprises canadiennes. L'entrepreneur dépose ses reçus et relevés bancaires, l'application en extrait les transactions et attribue à chacune un code GIFI, le plan comptable de l'Agence du revenu du Canada. Tout converge vers un livrable : les montants GIFI prêts pour le comptable, ou une déclaration T2 ou CO-17 ouverte directement dans AuraTax.
+
+La version web est en production depuis septembre 2026. L'application mobile iOS et Android est en cours de développement.
+
+![Le grand livre GIFI : les totaux par code, dans la disposition du formulaire de déclaration](../_assets/bookkeeping-gifi.webp)
+
+## Fonctionnalités clés
+
+- **Capture de documents** : reçus, relevés bancaires et fichiers CSV, OFX ou QFX, plusieurs à la fois. Les transactions extraites sont relues avant l'enregistrement, et les documents déposés deux fois sont signalés.
+- **Classification GIFI** : chaque transaction reçoit un code GIFI, modifiable une à une ou par lot.
+- **Grand livre GIFI** : les totaux par code dans la disposition du formulaire, avec le détail des transactions de chaque ligne.
+- **Tableau de bord** : revenus, dépenses, solde et flux de trésorerie sur la période choisie.
+- **Plusieurs entreprises** : chaque entreprise a ses documents, ses transactions et sa devise. Le passage de l'une à l'autre se fait depuis la barre latérale.
+- **Vers la déclaration** : export CSV des montants GIFI pour le comptable, ou création d'une T2 ou CO-17 dans AuraTax.
+
+![La capture : dépôt des documents, extraction puis relecture des transactions](../_assets/bookkeeping-capture.webp)
+
+## Web et mobile
+
+- **Web** : Next.js et TypeScript, avec TanStack Query pour les données et AG Grid pour la table des transactions. Une version desktop est intégrée à l'application AuraTax pour macOS et Windows.
+- **Mobile** : Flutter et Riverpod pour iOS et Android, avec un design propre à chaque plateforme. On y scanne un reçu avec l'appareil photo ou on le partage depuis une autre application, et tout ce qui a été consulté reste lisible hors ligne grâce à SQLite.
+
+![L'application mobile sur iPhone : transactions, grand livre GIFI et capture](../_assets/bookkeeping-mobile.webp)
+
+## Mon rôle
+
+En tant que Lead Developer, j'ai piloté l'architecture et le développement de la version web jusqu'à sa mise en production, puis lancé l'application mobile et son portage vers la parité avec le web. J'en suis le principal contributeur sur les deux plateformes.

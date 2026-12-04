@@ -116,7 +116,6 @@ const jsonLd = [
           class="border-b border-border/70 pb-3 flex items-baseline justify-between"
         >
           <div class="flex items-center gap-2">
-            <span class="font-mono text-xs font-bold text-primary">02.</span>
             <h2
               class="font-display text-sm font-bold tracking-tight text-foreground uppercase"
             >
@@ -159,11 +158,11 @@ const jsonLd = [
                         {p.data.title}
                       </span>
                     </div>
-                    <span class="text-[11px] tabular-nums shrink-0 text-muted-foreground">
+                    <span class="text-xs tabular-nums shrink-0 text-muted-foreground">
                       {p.data.year}
                     </span>
                   </div>
-                  <p class="text-[11px] font-sans line-clamp-1 text-muted-foreground/80 leading-normal">
+                  <p class="text-xs font-sans line-clamp-1 text-muted-foreground/80 leading-normal">
                     {p.data.description}
                   </p>
                 </a>
@@ -187,7 +186,7 @@ const jsonLd = [
               <span
                 class="font-mono text-xs font-semibold tabular-nums text-primary"
               >
-                [{project.data.year}]
+                {project.data.year}
               </span>
             </div>
             {

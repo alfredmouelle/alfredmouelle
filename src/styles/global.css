@@ -60,6 +60,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     /* Warm off-white neutrals, softer, more premium than pure white. */
     --background: 40 33% 99%;
     --foreground: 222 18% 14%;
@@ -93,6 +94,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     /* Deep navy, not pure black. */
     --background: 222 44% 7%;
     --foreground: 210 30% 96%;
@@ -136,6 +138,58 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+  }
+
+  html {
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+    scrollbar-width: thin;
+  }
+
+  @supports (appearance: base-select) {
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      display: none;
+    }
+
+    ::picker(select) {
+      margin-block: 0.25rem;
+      padding: 0.25rem;
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      background-color: hsl(var(--popover));
+      color: hsl(var(--popover-foreground));
+      box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35);
+    }
+
+    option {
+      padding: 0.5rem 0.75rem;
+      color: hsl(var(--popover-foreground));
+      border-radius: calc(var(--radius) - 2px);
+      font-size: 0.875rem;
+    }
+
+    option::checkmark {
+      display: none;
+    }
+
+    option:hover,
+    option:focus-visible {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+      outline: none;
+    }
+
+    option:checked {
+      color: hsl(var(--primary));
+      font-weight: 600;
+    }
+
+    option:disabled {
+      display: none;
+    }
   }
 }
 

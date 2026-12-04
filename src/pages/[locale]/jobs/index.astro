@@ -27,8 +27,8 @@ const tJob = createScopedTranslator(locale, 'job');
 const tPeriod = createScopedTranslator(locale, 'job.period');
 
 const labels = {
-  readTime: tJob('readTime'),
   current: tJob('current'),
+  visitWebsite: tJob('visitWebsite'),
   elapsed: tPeriod('elapsed'),
   from: tPeriod('from'),
   to: tPeriod('to'),
@@ -36,10 +36,6 @@ const labels = {
 
 const jobs = await getJobs(locale);
 const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/jobs')}`;
-
-const allJobStacks = Array.from(
-  new Set(jobs.flatMap((j) => j.data.stacks || []))
-).sort();
 ---
 
 <BaseLayout title={tSection("title")} canonical={canonical}>
@@ -71,46 +67,19 @@ const allJobStacks = Array.from(
 
         <div class="space-y-2 border-b border-border/70 pb-4">
           <div class="flex items-center gap-2">
-            <span class="font-mono text-xs font-bold text-primary">03.</span>
             <h1
               class="font-display text-2xl font-bold tracking-tight text-foreground uppercase sm:text-3xl"
             >
               {tSection("title")}
             </h1>
           </div>
-          <p class="font-mono text-xs text-muted-foreground">
-            {jobs.length}
-            {tSection("count")}
-          </p>
         </div>
 
         <p
-          class="text-xs sm:text-sm leading-relaxed text-muted-foreground text-pretty"
+          class="text-base leading-relaxed text-muted-foreground text-pretty"
         >
           {tSection("description")}
         </p>
-
-        {
-          allJobStacks.length > 0 && (
-            <div class="space-y-2.5 rounded-2xl border border-border/70 bg-card p-4 shadow-soft">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] font-semibold text-foreground uppercase tracking-wider">
-                  {tSection("coreTech")}
-                </span>
-                <span class="font-mono text-[11px] text-muted-foreground">
-                  ({allJobStacks.length})
-                </span>
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                {allJobStacks.map((stack) => (
-                  <span class="rounded border border-border/60 bg-background/80 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                    {stack}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )
-        }
 
         <div
           class="rounded border border-primary/20 bg-primary/5 p-4 space-y-2"
@@ -118,7 +87,7 @@ const allJobStacks = Array.from(
           <p class="font-display text-xs font-bold text-foreground">
             {tSection("callout.title")}
           </p>
-          <p class="text-[11px] leading-relaxed text-muted-foreground">
+          <p class="text-xs leading-relaxed text-muted-foreground">
             {tSection("callout.description")}
           </p>
           <a
@@ -134,16 +103,14 @@ const allJobStacks = Array.from(
         <ul class="grid gap-5">
           {
             jobs.map((job, index) => (
-              <Reveal as="li" type="slide-up" delay={index * 50}>
-                <a
-                  href={getRelativeLocaleUrl(
-                    locale,
-                    `/jobs/${getJobSlug(job)}`
-                  )}
-                  class="block h-full transition duration-300 hover:-translate-y-0.5"
-                >
-                  <JobCard job={job.data} locale={locale} labels={labels} />
-                </a>
+              <Reveal
+                as="li"
+                id={getJobSlug(job)}
+                type="slide-up"
+                delay={index * 50}
+                class="scroll-mt-28"
+              >
+                <JobCard job={job.data} locale={locale} labels={labels} />
               </Reveal>
             ))
           }

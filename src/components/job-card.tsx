@@ -11,14 +11,12 @@ import {
   CardTitle,
 } from './ui/card';
 
-const MAX_STACKS = 4;
-
 interface JobCardProps {
   job: JobEntry['data'];
   locale: Locale;
   labels: {
-    readTime: string;
     current: string;
+    visitWebsite: string;
     elapsed: string;
     from: string;
     to: string;
@@ -26,38 +24,50 @@ interface JobCardProps {
 }
 
 export const JobCard = ({ job, locale, labels }: JobCardProps) => {
-  const stacks = job.stacks.slice(0, MAX_STACKS);
+  const stacks = job.stacks;
 
   const isCurrent = !job.endDate || new Date(job.endDate) > new Date();
 
   return (
     <Card
       className={cn(
-        'group flex h-full min-h-48 flex-col rounded border border-border/70 bg-card shadow-soft transition duration-300 ease-out hover:-translate-y-1 hover:shadow-float',
-        isCurrent ? 'border-primary/40' : 'hover:border-primary/40'
+        'flex h-full flex-col rounded border border-border/70 bg-card shadow-soft',
+        isCurrent && 'border-primary/40'
       )}
     >
       <CardHeader className="grow p-5 pb-3">
         <div className="flex items-center justify-between gap-x-2">
-          <div className="flex items-center gap-1.5">
-            <CardTitle className="font-display text-base font-bold text-foreground transition-colors group-hover:text-primary">
+          <div className="flex items-center gap-3">
+            {job.logo ? (
+              <img
+                src={job.logo.src}
+                alt=""
+                width={32}
+                height={32}
+                className="size-8 shrink-0 rounded object-contain"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex size-8 shrink-0 items-center justify-center rounded bg-muted font-display text-sm font-bold text-foreground"
+              >
+                {job.company.charAt(0)}
+              </span>
+            )}
+            <CardTitle className="font-display text-base font-bold text-foreground">
               {job.company}
             </CardTitle>
           </div>
           {isCurrent ? (
-            <span className="rounded bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary uppercase">
+            <span className="rounded bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary uppercase">
               {labels.current}
             </span>
-          ) : (
-            <span className="shrink-0 font-mono text-xs text-muted-foreground">
-              {job.readTime} {labels.readTime}
-            </span>
-          )}
+          ) : null}
         </div>
         <p className="mt-1 font-mono text-xs font-medium text-primary">
           {job.position}
         </p>
-        <CardDescription className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+        <CardDescription className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {job.description}
         </CardDescription>
       </CardHeader>
@@ -67,7 +77,7 @@ export const JobCard = ({ job, locale, labels }: JobCardProps) => {
           {stacks.map((stack) => (
             <span
               key={stack}
-              className="shrink-0 rounded border border-border/70 bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+              className="shrink-0 rounded border border-border/70 bg-muted/40 px-2 py-0.5 font-mono text-xs text-muted-foreground"
             >
               {stack}
             </span>
@@ -75,13 +85,21 @@ export const JobCard = ({ job, locale, labels }: JobCardProps) => {
         </CardContent>
       ) : null}
 
-      <CardFooter className="p-5 pt-2 font-mono text-xs text-muted-foreground">
+      <CardFooter className="flex flex-wrap items-center justify-between gap-2 p-5 pt-2 font-mono text-xs text-muted-foreground">
         <JobDate
           startDate={job.startDate}
           endDate={job.endDate}
           locale={locale}
           labels={labels}
         />
+        <a
+          href={job.siteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary hover:underline underline-offset-4"
+        >
+          {labels.visitWebsite} &rarr;
+        </a>
       </CardFooter>
     </Card>
   );

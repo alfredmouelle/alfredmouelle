@@ -9,21 +9,19 @@ const jobs = defineCollection({
     generateId: ({ entry }) =>
       entry.replace(/(?<=^[a-z]{2}\/)\d+-/, '').replace(/\.mdx$/, ''),
   }),
-  schema: z.object({
-    startDate: z.coerce.date(),
-    endDate: z.coerce.date().nullish(),
-    company: z.string(),
-    description: z.string(),
-    position: z.string(),
-    siteUrl: z.string(),
-    readTime: z.number(),
-    featured: z.boolean().default(false),
-    stacks: z.array(z.string()),
-    published: z.boolean(),
-    meta: z.object({
-      keywords: z.array(z.string()),
+  schema: ({ image }) =>
+    z.object({
+      startDate: z.coerce.date(),
+      endDate: z.coerce.date().nullish(),
+      company: z.string(),
+      description: z.string(),
+      position: z.string(),
+      siteUrl: z.string(),
+      featured: z.boolean().default(false),
+      stacks: z.array(z.string()),
+      published: z.boolean(),
+      logo: image().optional(),
     }),
-  }),
 });
 
 const projects = defineCollection({
@@ -39,6 +37,9 @@ const projects = defineCollection({
       description: z.string(),
       year: z.number(),
       role: z.string().optional(),
+      kind: z.enum(['client', 'product']),
+      domain: z.string(),
+      logo: image().optional(),
       stacks: z.array(z.string()).default([]),
       url: z.string().optional(),
       repo: z.string().optional(),

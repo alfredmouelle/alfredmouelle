@@ -1,0 +1,69 @@
+---
+title: "AuraTax Bookkeeping"
+description: "Web and mobile bookkeeping for small Canadian businesses: receipt and statement capture, transactions classified by GIFI code, export for the accountant, and T2 or CO-17 return creation."
+year: 2026
+role: "Lead Developer"
+kind: client
+domain: "Bookkeeping"
+logo: ../_assets/logos/auratax.webp
+stacks:
+  - Next.js
+  - TypeScript
+  - Flutter
+  - Riverpod
+  - TanStack Query
+  - AG Grid
+  - SQLite
+url: "https://book.auratax.ca"
+cover: ../_assets/bookkeeping-dashboard.webp
+featured: true
+order: 2
+readTime: 3
+published: true
+meta:
+  keywords:
+    - auratax bookkeeping
+    - aurasoft
+    - bookkeeping
+    - accounting
+    - small business
+    - gifi
+    - t2
+    - co-17
+    - nextjs
+    - flutter
+    - mobile app
+    - canada
+---
+
+# AuraTax Bookkeeping: small business bookkeeping, from receipt to return
+
+## The product
+
+**AuraTax Bookkeeping** is the bookkeeping suite of AuraTax, built by **AuraSoft SARL** for small Canadian businesses. Owners upload their receipts and bank statements, the app extracts the transactions and assigns each one a GIFI code, the Canada Revenue Agency's chart of accounts. Everything converges on one deliverable: GIFI amounts ready for the accountant, or a T2 or CO-17 return opened directly in AuraTax.
+
+The web version has been in production since September 2026. The iOS and Android app is in development.
+
+![The GIFI ledger: totals by code, laid out like the return form](../_assets/bookkeeping-gifi.webp)
+
+## Key features
+
+- **Document capture**: receipts, bank statements, and CSV, OFX, or QFX files, several at a time. Extracted transactions are reviewed before saving, and duplicate uploads are flagged.
+- **GIFI classification**: each transaction gets a GIFI code, editable one by one or in bulk.
+- **GIFI ledger**: totals by code in the layout of the return form, with each line's transactions one click away.
+- **Dashboard**: income, expenses, balance, and cash flow over the chosen period.
+- **Multiple businesses**: each business has its own documents, transactions, and currency, switched from the sidebar.
+- **Toward the return**: CSV export of GIFI amounts for the accountant, or a T2 or CO-17 return created in AuraTax.
+
+![Capture: drop the documents, extract, then review the transactions](../_assets/bookkeeping-capture.webp)
+
+## Web and mobile
+
+- **Web**: Next.js and TypeScript, with TanStack Query for data and AG Grid for the transactions table. A desktop version ships inside the AuraTax app for macOS and Windows.
+- **Mobile**: Flutter and Riverpod for iOS and Android, with a design that follows each platform. Users scan a receipt with the camera or share it from another app, and everything they have viewed stays readable offline through SQLite.
+
+![The mobile app on iPhone: transactions, GIFI ledger, and capture](../_assets/bookkeeping-mobile.webp)
+
+## My role
+
+As Lead Developer, I led the architecture and development of the web version through its production launch, then started the mobile app and its path to parity with the web. I am the main contributor on both platforms.

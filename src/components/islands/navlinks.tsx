@@ -10,15 +10,10 @@ import {
   SheetTrigger,
 } from '~/components/ui/sheet';
 
+import type { HomeSectionId } from '~/lib/home-sections';
 import { cn } from '~/lib/utils';
 
-interface Labels {
-  scholarship: string;
-  skills: string;
-  job: string;
-  contact: string;
-  projects?: string;
-}
+type Labels = Record<HomeSectionId, string>;
 
 interface NavLinkProps {
   text: string;
@@ -90,51 +85,25 @@ const NavLink = ({ text, anchor, homePath, closeMenu }: NavLinkProps) => {
 interface NavLinksProps {
   labels: Labels;
   homePath: string;
-  showProjects?: boolean;
+  anchors: HomeSectionId[];
   closeMenu?: () => void;
 }
 
 export const NavLinks = ({
   labels,
   homePath,
-  showProjects = false,
+  anchors,
   closeMenu,
-}: NavLinksProps) => (
-  <>
-    {showProjects && labels.projects ? (
-      <NavLink
-        text={labels.projects}
-        anchor="projects"
-        homePath={homePath}
-        closeMenu={closeMenu}
-      />
-    ) : null}
+}: NavLinksProps) =>
+  anchors.map((anchor) => (
     <NavLink
-      text={labels.job}
-      anchor="jobs"
+      key={anchor}
+      text={labels[anchor]}
+      anchor={anchor}
       homePath={homePath}
       closeMenu={closeMenu}
     />
-    <NavLink
-      text={labels.skills}
-      anchor="skills"
-      homePath={homePath}
-      closeMenu={closeMenu}
-    />
-    <NavLink
-      text={labels.scholarship}
-      anchor="scholarship"
-      homePath={homePath}
-      closeMenu={closeMenu}
-    />
-    <NavLink
-      text={labels.contact}
-      anchor="contact"
-      homePath={homePath}
-      closeMenu={closeMenu}
-    />
-  </>
-);
+  ));
 
 interface MobileNavProps extends NavLinksProps {
   logoSrc: string;
@@ -144,7 +113,7 @@ export const MobileNav = ({
   labels,
   homePath,
   logoSrc,
-  showProjects,
+  anchors,
 }: MobileNavProps) => {
   const [open, setOpen] = useState(false);
 
@@ -171,7 +140,7 @@ export const MobileNav = ({
           <NavLinks
             labels={labels}
             homePath={homePath}
-            showProjects={showProjects}
+            anchors={anchors}
             closeMenu={() => setOpen(false)}
           />
         </ul>

@@ -25,16 +25,8 @@ export const getJobs = async (locale: Locale): Promise<JobEntry[]> => {
     if (a.data.featured !== b.data.featured) {
       return Number(b.data.featured) - Number(a.data.featured);
     }
-    const aDate = (a.data.endDate ?? a.data.startDate).getTime();
-    const bDate = (b.data.endDate ?? b.data.startDate).getTime();
+    const aDate = (a.data.endDate ?? new Date()).getTime();
+    const bDate = (b.data.endDate ?? new Date()).getTime();
     return bDate - aDate;
   });
-};
-
-export const getJob = async (
-  locale: Locale,
-  slug: string
-): Promise<JobEntry | undefined> => {
-  const jobs = await getJobs(locale);
-  return jobs.find((j) => getJobSlug(j) === slug);
 };

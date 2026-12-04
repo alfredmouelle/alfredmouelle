@@ -13,9 +13,12 @@ const year = new Date().getFullYear();
 const homePath = getRelativeLocaleUrl(locale, '/');
 
 const navLinks = [
-  { label: tNav('links.skills'), href: `${homePath}?anchor=skills` },
-  { label: tNav('links.scholarship'), href: `${homePath}?anchor=scholarship` },
-  { label: tNav('links.job'), href: getRelativeLocaleUrl(locale, '/jobs') },
+  { label: tNav('links.services'), href: `${homePath}?anchor=services` },
+  { label: tNav('links.process'), href: `${homePath}?anchor=process` },
+  {
+    label: tNav('links.experience'),
+    href: getRelativeLocaleUrl(locale, '/jobs'),
+  },
   { label: tNav('links.contact'), href: `${homePath}?anchor=contact` },
 ];
 
@@ -29,11 +32,6 @@ const socials = [
     Icon: Icons.linkedin,
     label: 'LinkedIn',
     url: 'https://www.linkedin.com/in/alfredmouelle',
-  },
-  {
-    Icon: Icons.twitter,
-    label: 'X / Twitter',
-    url: 'https://x.com/alfredmouelle',
   },
   { Icon: Icons.mail, label: 'Email', url: 'mailto:alfredmouelle@gmail.com' },
 ];
