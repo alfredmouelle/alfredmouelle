@@ -1,7 +1,12 @@
 import { actions } from 'astro:actions';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { valibotResolver } from '@hookform/resolvers/valibot';
-import { useForm } from 'react-hook-form';
+import {
+  type ControllerRenderProps,
+  type FieldPath,
+  useForm,
+  useFormContext,
+} from 'react-hook-form';
 import { toast } from 'sonner';
 
 import { CONTACT_SCHEMA, type ContactRequest } from '~/schemas/contact.schema';
@@ -13,6 +18,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
+  FormMessage,
 } from '~/components/ui/form';
 import { Input } from '~/components/ui/input';
 import { Textarea } from '~/components/ui/textarea';
@@ -31,6 +37,43 @@ interface Labels {
   placeholders: { subject: string; message?: string };
   note?: string;
   messages: { success: string; error: string };
+}
+
+const FIELD_CLASS =
+  'rounded border-border/70 bg-card/50 placeholder:text-muted-foreground/50 focus:bg-background focus:not-aria-[invalid=true]:border-primary aria-[invalid=true]:border-destructive';
+
+function ContactField<TName extends FieldPath<ContactRequest>>({
+  name,
+  label,
+  error,
+  children,
+}: {
+  name: TName;
+  label: string;
+  error: string;
+  children: (
+    field: ControllerRenderProps<ContactRequest, TName> & { className: string }
+  ) => ReactElement;
+}) {
+  const { control } = useFormContext<ContactRequest>();
+
+  return (
+    <FormField
+      name={name}
+      control={control}
+      render={({ field }) => (
+        <FormItem className="flex flex-col items-start justify-start gap-y-1.5">
+          <FormLabel className="text-xs font-medium text-foreground">
+            {label}
+          </FormLabel>
+          <FormControl>
+            {children({ ...field, className: FIELD_CLASS })}
+          </FormControl>
+          <FormMessage className="text-[0.8rem]">{error}</FormMessage>
+        </FormItem>
+      )}
+    />
+  );
 }
 
 interface ContactFormProps {
@@ -79,123 +122,46 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
         onSubmit={form.handleSubmit(onSubmit)}
       >
         <div className="grid gap-x-4 gap-y-4 md:grid-cols-2">
-          <FormField
+          <ContactField
             name="name"
-            control={form.control}
-            render={({ field }) => (
-              <FormItem className="flex flex-col items-start justify-start gap-y-1.5">
-                <FormLabel className="text-xs font-medium text-foreground">
-                  {labels.fields.name}
-                </FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="Alfred Mouelle"
-                    {...field}
-                    className={cn(
-                      'rounded border-border/70 bg-card/50 text-xs sm:text-sm transition placeholder:text-muted-foreground/50 focus:border-primary focus:bg-background',
-                      {
-                        'border-destructive': !!form.formState.errors.name,
-                      }
-                    )}
-                  />
-                </FormControl>
-                {form.formState.errors.name && (
-                  <p className="text-[0.8rem] font-medium text-destructive">
-                    {labels.errors.name}
-                  </p>
-                )}
-              </FormItem>
-            )}
-          />
+            label={labels.fields.name}
+            error={labels.errors.name}
+          >
+            {(field) => <Input autoComplete="name" {...field} />}
+          </ContactField>
 
-          <FormField
+          <ContactField
             name="email"
-            control={form.control}
-            render={({ field }) => (
-              <FormItem className="flex flex-col items-start justify-start gap-y-1.5">
-                <FormLabel className="text-xs font-medium text-foreground">
-                  {labels.fields.email}
-                </FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="alfredmouelle@gmail.com"
-                    {...field}
-                    className={cn(
-                      'rounded border-border/70 bg-card/50 text-xs sm:text-sm transition placeholder:text-muted-foreground/50 focus:border-primary focus:bg-background',
-                      {
-                        'border-destructive': !!form.formState.errors.email,
-                      }
-                    )}
-                  />
-                </FormControl>
-                {form.formState.errors.email && (
-                  <p className="text-[0.8rem] font-medium text-destructive">
-                    {labels.errors.email}
-                  </p>
-                )}
-              </FormItem>
-            )}
-          />
+            label={labels.fields.email}
+            error={labels.errors.email}
+          >
+            {(field) => <Input type="email" autoComplete="email" {...field} />}
+          </ContactField>
         </div>
 
-        <FormField
+        <ContactField
           name="subject"
-          control={form.control}
-          render={({ field }) => (
-            <FormItem className="flex flex-col items-start justify-start gap-y-1.5">
-              <FormLabel className="text-xs font-medium text-foreground">
-                {labels.fields.subject}
-              </FormLabel>
-              <FormControl>
-                <Input
-                  placeholder={labels.placeholders.subject}
-                  {...field}
-                  className={cn(
-                    'rounded border-border/70 bg-card/50 text-xs sm:text-sm transition placeholder:text-muted-foreground/50 focus:border-primary focus:bg-background',
-                    {
-                      'border-destructive': !!form.formState.errors.subject,
-                    }
-                  )}
-                />
-              </FormControl>
-              {form.formState.errors.subject && (
-                <p className="text-[0.8rem] font-medium text-destructive">
-                  {labels.errors.subject}
-                </p>
-              )}
-            </FormItem>
+          label={labels.fields.subject}
+          error={labels.errors.subject}
+        >
+          {(field) => (
+            <Input placeholder={labels.placeholders.subject} {...field} />
           )}
-        />
+        </ContactField>
 
-        <FormField
+        <ContactField
           name="message"
-          control={form.control}
-          render={({ field }) => (
-            <FormItem className="flex flex-col items-start justify-start gap-y-1.5">
-              <FormLabel className="text-xs font-medium text-foreground">
-                {labels.fields.message}
-              </FormLabel>
-              <FormControl>
-                <Textarea
-                  placeholder={labels.placeholders.message || '...'}
-                  rows={4}
-                  {...field}
-                  className={cn(
-                    'rounded border-border/70 bg-card/50 text-xs sm:text-sm transition placeholder:text-muted-foreground/50 focus:border-primary focus:bg-background',
-                    {
-                      'border-destructive': !!form.formState.errors.message,
-                    }
-                  )}
-                />
-              </FormControl>
-              {form.formState.errors.message && (
-                <p className="text-[0.8rem] font-medium text-destructive">
-                  {labels.errors.message}
-                </p>
-              )}
-            </FormItem>
+          label={labels.fields.message}
+          error={labels.errors.message}
+        >
+          {(field) => (
+            <Textarea
+              placeholder={labels.placeholders.message || '...'}
+              rows={4}
+              {...field}
+            />
           )}
-        />
+        </ContactField>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
           {labels.note ? (
@@ -208,7 +174,7 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
           <Button
             type="submit"
             isLoading={submitting}
-            className="rounded border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 hover:text-primary active:scale-[0.98] font-mono text-xs font-semibold px-5 py-2.5 shadow-xs transition-all self-end sm:self-auto cursor-pointer"
+            className="border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 hover:text-primary font-mono text-xs font-semibold px-5 py-2.5 shadow-xs self-end sm:self-auto"
           >
             {labels.fields.submit}
           </Button>

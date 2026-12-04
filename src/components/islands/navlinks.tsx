@@ -151,12 +151,7 @@ export const MobileNav = ({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild className="md:hidden">
-        <Button
-          variant="outline"
-          size="icon"
-          className="rounded"
-          onClick={() => setOpen(true)}
-        >
+        <Button variant="outline" size="icon" onClick={() => setOpen(true)}>
           <Icon name="menu" />
           <span className="sr-only">Toggle menu</span>
         </Button>

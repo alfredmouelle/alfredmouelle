@@ -37,7 +37,6 @@ const FONTS = [
 ];
 
 export const { getStaticPaths, GET } = await OGImageRoute({
-  param: 'route',
   pages,
   getSlug: (path) => `${path}.png`,
   getImageOptions: (_path, page: OgPage) => ({

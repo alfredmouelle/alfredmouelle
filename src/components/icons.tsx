@@ -1,17 +1,15 @@
 import { GitHubLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 import {
   ArrowUp,
-  Check,
   Globe,
   Home,
-  Languages,
   Link,
   Loader2,
   Mail,
   Menu,
+  Monitor,
   Moon,
   SunMedium,
-  SunMoon,
 } from 'lucide-react';
 
 import { cn } from '~/lib/utils';
@@ -30,17 +28,15 @@ const XLogoIcon = ({ className }: { className?: string }) => (
 export const Icons = {
   sunMedium: SunMedium,
   moon: Moon,
-  sunMoon: SunMoon,
+  monitor: Monitor,
   menu: Menu,
   link: Link,
-  language: Languages,
   website: Globe,
   arrowUp: ArrowUp,
   github: GitHubLogoIcon,
   twitter: XLogoIcon,
   linkedin: LinkedInLogoIcon,
   mail: Mail,
-  check: Check,
   loader: Loader2,
   home: Home,
 } as const;

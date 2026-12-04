@@ -7,7 +7,7 @@ name: Refresh ComeUp stats
 on:
   schedule:
     # 1st of each month at 06:00 UTC.
-    - cron: '0 6 1 * *'
+    - cron: "0 6 1 * *"
   workflow_dispatch: {} # manual trigger from the Actions tab.
 
 jobs:

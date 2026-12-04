@@ -15,6 +15,7 @@ export default {
   },
 
   theme_toggle: {
+    label: 'Change theme',
     light: 'Light',
     dark: 'Dark',
     system: 'System',
@@ -22,6 +23,7 @@ export default {
 
   section_hero: {
     experience: '6+ years of exp.',
+    cta: "Let's discuss your project",
     tagline:
       'Helping founders and engineering teams build reliable web applications and scalable SaaS products, from database schemas to polished interfaces.',
     description:

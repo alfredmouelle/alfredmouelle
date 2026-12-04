@@ -206,6 +206,42 @@
   -webkit-backdrop-filter: blur(16px);
 }
 
+/* Navigation progress bar, driven by ClientRouter events in BaseLayout. */
+#nav-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 0.125rem;
+  background-color: hsl(var(--primary));
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#nav-progress[data-state="loading"] {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition:
+    transform 8s cubic-bezier(0.1, 0.7, 0.3, 1),
+    opacity 150ms linear 150ms;
+}
+
+#nav-progress[data-state="done"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 200ms ease-out,
+    opacity 200ms linear 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav-progress[data-state] {
+    transition-property: opacity;
+  }
+}
+
 /* Reveal-on-scroll, toggled by the IntersectionObserver in BaseLayout. */
 [data-reveal] {
   opacity: 0;

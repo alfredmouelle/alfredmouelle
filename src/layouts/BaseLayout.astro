@@ -55,18 +55,25 @@ const locale = normalizeLocale(Astro.currentLocale);
 
     <script is:inline>
       (function () {
-        const isDark = () => {
+        const readTheme = () => {
           try {
             const stored = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia(
-              '(prefers-color-scheme: dark)'
-            ).matches;
-            return stored ? stored === 'dark' : prefersDark;
+            return stored === 'light' || stored === 'dark' ? stored : 'system';
           } catch (_) {
-            return false;
+            return 'system';
           }
         };
-        const apply = (root) => root.classList.toggle('dark', isDark());
+        const apply = (root) => {
+          const theme = readTheme();
+          const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches;
+          root.dataset.theme = theme;
+          root.classList.toggle(
+            'dark',
+            theme === 'dark' || (theme === 'system' && prefersDark)
+          );
+        };
         apply(document.documentElement);
         document.addEventListener('astro:before-swap', (e) =>
           apply(e.newDocument.documentElement)
@@ -84,6 +91,7 @@ const locale = normalizeLocale(Astro.currentLocale);
       Astro.props.bodyClass
     )}
   >
+    <div id="nav-progress" aria-hidden="true" transition:persist></div>
     <Header transition:persist />
     <main class="grow" transition:animate="none">
       <slot />
@@ -93,6 +101,23 @@ const locale = normalizeLocale(Astro.currentLocale);
     <BackToTop client:idle transition:persist />
 
     <Toaster client:idle richColors position="top-center" transition:persist />
+
+    <script>
+      const bar = document.getElementById('nav-progress');
+
+      document.addEventListener('astro:before-preparation', () => {
+        if (!bar) return;
+        bar.removeAttribute('data-state');
+        void bar.offsetWidth;
+        bar.dataset.state = 'loading';
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        if (bar?.dataset.state !== 'loading') return;
+        void bar.offsetWidth;
+        bar.dataset.state = 'done';
+      });
+    </script>
 
     <script>
       const HERO = 'manifesto';

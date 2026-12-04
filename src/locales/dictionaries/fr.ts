@@ -15,6 +15,7 @@ export default {
   },
 
   theme_toggle: {
+    label: 'Changer de thème',
     light: 'Clair',
     dark: 'Sombre',
     system: 'Système',
@@ -22,6 +23,7 @@ export default {
 
   section_hero: {
     experience: "6+ ans d'expérience",
+    cta: 'Discutons de votre projet',
     tagline:
       "J'aide les porteurs de projet et les équipes techniques à concevoir des applications web durables et des SaaS évolutifs, du modèle de données jusqu'à l'interface.",
     description:

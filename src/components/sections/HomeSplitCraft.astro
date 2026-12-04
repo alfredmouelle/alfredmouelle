@@ -4,6 +4,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 
 import ComeUpStats from '~/components/astro/ComeUpStats.astro';
 import { ContactForm } from '~/components/islands/contact-form';
+import { buttonVariants } from '~/components/ui/button';
 
 import { AppConfig } from '~/app.config';
 import heroAvatar from '~/assets/hero-avatar.webp';
@@ -12,6 +13,7 @@ import type { JobEntry } from '~/lib/jobs';
 import { getJobSlug } from '~/lib/jobs';
 import type { ProjectEntry } from '~/lib/projects';
 import { getProjectSlug } from '~/lib/projects';
+import { cn } from '~/lib/utils';
 import {
   createScopedTranslator,
   getDictionary,
@@ -103,7 +105,7 @@ const scholarshipEntries = [
 >
   <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
     <aside
-      class="lg:col-span-5 lg:sticky lg:top-24 lg:flex lg:h-[calc(100dvh-7.5rem)] lg:flex-col lg:justify-between lg:overflow-y-auto lg:pr-2 space-y-6 lg:space-y-0"
+      class="lg:col-span-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:pr-2 space-y-6"
     >
       <div class="space-y-5">
         <div class="flex flex-col items-center text-center space-y-3.5">
@@ -160,12 +162,20 @@ const scholarshipEntries = [
           {tHero('tagline')}
         </p>
 
+        <a
+          href="#contact"
+          class={cn(buttonVariants(), 'flex w-full sm:mx-auto sm:w-fit')}
+        >
+          {tHero('cta')}
+        </a>
+
         <nav
+          data-hero-nav
           class="hidden lg:flex flex-col gap-1 pt-2 text-xs font-medium text-muted-foreground"
         >
           <a
             href="#manifesto"
-            class="group flex items-center gap-2 hover:text-foreground transition-colors py-1"
+            class="group flex items-center gap-2 hover:text-foreground aria-[current=true]:text-foreground transition-colors py-1"
           >
             <span class="text-primary font-bold">01.</span>
             <span class="group-hover:translate-x-1 transition-transform"
@@ -174,7 +184,7 @@ const scholarshipEntries = [
           </a>
           <a
             href="#projects"
-            class="group flex items-center gap-2 hover:text-foreground transition-colors py-1"
+            class="group flex items-center gap-2 hover:text-foreground aria-[current=true]:text-foreground transition-colors py-1"
           >
             <span class="text-primary font-bold">02.</span>
             <span class="group-hover:translate-x-1 transition-transform"
@@ -183,7 +193,7 @@ const scholarshipEntries = [
           </a>
           <a
             href="#jobs"
-            class="group flex items-center gap-2 hover:text-foreground transition-colors py-1"
+            class="group flex items-center gap-2 hover:text-foreground aria-[current=true]:text-foreground transition-colors py-1"
           >
             <span class="text-primary font-bold">03.</span>
             <span class="group-hover:translate-x-1 transition-transform"
@@ -192,7 +202,7 @@ const scholarshipEntries = [
           </a>
           <a
             href="#skills"
-            class="group flex items-center gap-2 hover:text-foreground transition-colors py-1"
+            class="group flex items-center gap-2 hover:text-foreground aria-[current=true]:text-foreground transition-colors py-1"
           >
             <span class="text-primary font-bold">04.</span>
             <span class="group-hover:translate-x-1 transition-transform"
@@ -201,7 +211,7 @@ const scholarshipEntries = [
           </a>
           <a
             href="#scholarship"
-            class="group flex items-center gap-2 hover:text-foreground transition-colors py-1"
+            class="group flex items-center gap-2 hover:text-foreground aria-[current=true]:text-foreground transition-colors py-1"
           >
             <span class="text-primary font-bold">05.</span>
             <span class="group-hover:translate-x-1 transition-transform"
@@ -210,7 +220,7 @@ const scholarshipEntries = [
           </a>
           <a
             href="#contact"
-            class="group flex items-center gap-2 hover:text-foreground transition-colors py-1"
+            class="group flex items-center gap-2 hover:text-foreground aria-[current=true]:text-foreground transition-colors py-1"
           >
             <span class="text-primary font-bold">06.</span>
             <span class="group-hover:translate-x-1 transition-transform"
@@ -515,3 +525,19 @@ const scholarshipEntries = [
     </main>
   </div>
 </div>
+
+<script>
+  const syncHeroNav = () => {
+    const nav = document.querySelector('[data-hero-nav]');
+    if (!nav) return;
+    const active =
+      new URLSearchParams(window.location.search).get('anchor') ?? 'manifesto';
+    for (const link of nav.querySelectorAll('a')) {
+      if (link.hash === `#${active}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  window.addEventListener('app:anchor-change', syncHeroNav);
+  document.addEventListener('astro:page-load', syncHeroNav);
+</script>

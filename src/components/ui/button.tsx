@@ -7,7 +7,7 @@ import { SpinningLoader } from '~/components/spinning-loader';
 import { cn } from '~/lib/utils';
 
 const buttonVariants = cva(
-  'group/button inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'group/button relative inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium transition-[color,background-color,border-color,box-shadow,translate] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -25,7 +25,7 @@ const buttonVariants = cva(
         default: 'h-10 px-5 py-2',
         sm: 'h-9 px-4',
         lg: 'h-12 px-6 text-base',
-        icon: 'size-10 rounded-full',
+        icon: 'size-10',
       },
     },
     defaultVariants: {
@@ -62,11 +62,27 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         aria-disabled={isLoading || disabled}
+        aria-busy={isLoading || undefined}
         disabled={isLoading || disabled}
         {...props}
       >
-        {children}
-        {isLoading ? <SpinningLoader className="" /> : null}
+        {asChild ? (
+          children
+        ) : (
+          <>
+            <span
+              className={cn(
+                'inline-flex items-center gap-2',
+                isLoading && 'invisible'
+              )}
+            >
+              {children}
+            </span>
+            {isLoading ? (
+              <SpinningLoader className="absolute inset-0 m-auto" />
+            ) : null}
+          </>
+        )}
       </Comp>
     );
   }
