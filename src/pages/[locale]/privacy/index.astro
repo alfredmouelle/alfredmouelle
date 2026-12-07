@@ -1,0 +1,155 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '~/components/ui/breadcrumb';
+
+import { AppConfig } from '~/app.config';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '~/lib/jsonld';
+import {
+  createScopedTranslator,
+  getDictionary,
+  LOCALES,
+  normalizeLocale,
+} from '~/locales';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = normalizeLocale(Astro.currentLocale);
+const t = createScopedTranslator(locale, 'breadcrumb');
+const { privacy } = getDictionary(locale);
+const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/privacy')}`;
+
+const jsonLd = breadcrumbSchema([
+  {
+    name: t('home'),
+    url: `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/')}`,
+  },
+  { name: t('privacy'), url: canonical },
+]);
+
+const LINKS: Record<string, string> = {
+  'contact@alfredmouelle.com': 'mailto:contact@alfredmouelle.com',
+  'cnil.fr': 'https://www.cnil.fr',
+};
+const LINK_PATTERN = new RegExp(
+  `(${Object.keys(LINKS)
+    .map((key) => key.replaceAll('.', '\\.'))
+    .join('|')})`
+);
+
+const sections = privacy.sections.map((section, index) => ({
+  ...section,
+  id: `section-${index + 1}`,
+}));
+---
+
+<BaseLayout
+  title={privacy.title}
+  description={privacy.description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <div
+    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-16 lg:pb-20 font-sans"
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <aside
+        class="lg:col-span-4 lg:sticky lg:top-24 lg:h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:pr-2 space-y-6"
+      >
+        <Breadcrumb
+          aria-label={t("label")}
+          className="text-xs text-muted-foreground font-mono"
+        >
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <a
+                href={getRelativeLocaleUrl(locale, '/')}
+                class="transition-colors hover:text-foreground"
+              >
+                {t('home')}
+              </a>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage className="font-semibold text-foreground"
+                >{t('privacy')}</BreadcrumbPage
+              >
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        <div class="space-y-2 border-b border-border/70 pb-4">
+          <h1
+            class="font-display text-2xl font-bold text-foreground uppercase sm:text-3xl"
+          >
+            {privacy.title}
+          </h1>
+          <p class="font-mono text-xs text-muted-foreground">
+            {privacy.updated}
+          </p>
+        </div>
+
+        <nav
+          aria-label={privacy.title}
+          class="hidden lg:flex flex-col gap-1 text-xs font-medium text-muted-foreground"
+        >
+          {
+            sections.map((section) => (
+              <a
+                href={`#${section.id}`}
+                class="w-fit py-1 transition-colors hover:text-foreground"
+              >
+                {section.title}
+              </a>
+            ))
+          }
+        </nav>
+      </aside>
+
+      <article class="lg:col-span-8 space-y-10">
+        {
+          sections.map((section) => (
+            <section id={section.id} class="scroll-mt-28 space-y-3">
+              <h2 class="font-display text-lg font-bold text-foreground">
+                {section.title}
+              </h2>
+              {section.content.map((block) =>
+                Array.isArray(block) ? (
+                  <ul class="list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground marker:text-border">
+                    {block.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="text-base leading-relaxed text-muted-foreground text-pretty">
+                    {block.split(LINK_PATTERN).map((part) =>
+                      LINKS[part] ? (
+                        <a
+                          href={LINKS[part]}
+                          class="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition hover:decoration-current"
+                        >
+                          {part}
+                        </a>
+                      ) : (
+                        part
+                      )
+                    )}
+                  </p>
+                )
+              )}
+            </section>
+          ))
+        }
+      </article>
+    </div>
+  </div>
+</BaseLayout>

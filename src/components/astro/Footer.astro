@@ -3,22 +3,28 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 
 import { Icons } from '~/components/icons';
 
+import { COMEUP_PROFILE_URL } from '~/lib/comeup';
 import { createScopedTranslator, normalizeLocale } from '~/locales';
 
 const locale = normalizeLocale(Astro.currentLocale);
 const t = createScopedTranslator(locale, 'footer');
 const tNav = createScopedTranslator(locale, 'navbar');
+const tCommon = createScopedTranslator(locale, 'common');
 const year = new Date().getFullYear();
 
 const homePath = getRelativeLocaleUrl(locale, '/');
 
 const navLinks = [
   { label: tNav('links.services'), href: `${homePath}?anchor=services` },
-  { label: tNav('links.process'), href: `${homePath}?anchor=process` },
+  {
+    label: tNav('links.projects'),
+    href: getRelativeLocaleUrl(locale, '/projects'),
+  },
   {
     label: tNav('links.experience'),
     href: getRelativeLocaleUrl(locale, '/jobs'),
   },
+  { label: tNav('links.process'), href: `${homePath}?anchor=process` },
   { label: tNav('links.contact'), href: `${homePath}?anchor=contact` },
 ];
 
@@ -33,7 +39,13 @@ const socials = [
     label: 'LinkedIn',
     url: 'https://www.linkedin.com/in/alfredmouelle',
   },
-  { Icon: Icons.mail, label: 'Email', url: 'mailto:alfredmouelle@gmail.com' },
+  { Icon: Icons.briefcase, label: 'ComeUp', url: COMEUP_PROFILE_URL },
+  { Icon: Icons.mail, label: 'Email', url: 'mailto:contact@alfredmouelle.com' },
+  {
+    Icon: Icons.file,
+    label: 'CV',
+    url: `/assets/cv/CV_MOUELLE_${locale.toUpperCase()}.pdf`,
+  },
 ];
 ---
 
@@ -42,7 +54,7 @@ const socials = [
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div class="flex flex-col gap-4">
         <a href={homePath} class="flex w-fit items-center gap-2.5">
-          <img src="/assets/logo.svg" alt="Logo" width={32} height={32} decoding="async" />
+          <img src="/assets/logo.svg" alt="" width={32} height={32} decoding="async" />
           <span class="font-display text-lg">Alfred Mouelle</span>
         </a>
         <p class="max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -50,7 +62,7 @@ const socials = [
         </p>
       </div>
 
-      <nav class="flex flex-col gap-3">
+      <nav aria-label={t('navTitle')} class="flex flex-col gap-3">
         <p class="eyebrow text-muted-foreground">{t('navTitle')}</p>
         {
           navLinks.map((link) => (
@@ -84,7 +96,14 @@ const socials = [
 
     <div class="mt-12 border-t border-border/70 pt-6">
       <p class="text-center text-xs text-muted-foreground">
-        &copy; {year} {t('text')}
+        &copy; {year} Alfred Mouelle
+        <span class="mx-1.5" aria-hidden="true">&middot;</span>
+        <a
+          href={getRelativeLocaleUrl(locale, '/privacy')}
+          class="underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current"
+        >
+          {tCommon('privacy')}
+        </a>
       </p>
     </div>
   </div>

@@ -1,83 +1,88 @@
 ---
 title: "AuraTax"
-description: "Plateforme SaaS canadienne de préparation et de télétransmission des déclarations fiscales des sociétés, des fiducies et des déclarations internationales auprès de l'ARC et de Revenu Québec."
+description: "Logiciel fiscal canadien certifié par l'ARC, web et desktop, pour préparer et transmettre en ligne les déclarations des sociétés, des fiducies et des sociétés de personnes, ainsi que les déclarations internationales, auprès de l'ARC et de Revenu Québec."
 year: 2026
 role: "Lead Developer"
-kind: client
+kind: employer
 domain: "SaaS fiscal"
 logo: ../_assets/logos/auratax.webp
 stacks:
-  - Spring Boot
-  - Java
   - Angular
   - TypeScript
+  - Spring Boot
+  - Java
   - MongoDB
+  - Electron
   - Cypress
+  - Playwright
 url: "https://auratax.ca"
 cover: ../_assets/auratax.webp
 featured: true
-order: 2
+order: 1
 readTime: 4
 published: true
 meta:
   keywords:
     - auratax
     - aurasoft
-    - saas fiscal
+    - logiciel fiscal
     - déclarations fiscales
-    - automatisation fiscale
-    - conformité fiscale
-    - gestion des impôts
-    - plateforme fiscale en ligne
+    - transmission électronique
+    - impôt des sociétés
     - t2
     - co-17
     - at1
     - t3
+    - t5013
     - t1135
     - t1134
     - t106
     - rc4649
     - rc59
-    - impôt des sociétés
-    - spring boot
     - angular
-    - mongodb
+    - spring boot
+    - electron
     - canada
     - agence du revenu du canada
+    - revenu québec
 ---
 
-# AuraTax : déclarations fiscales des sociétés, fiducies et opérations étrangères
+# AuraTax : la fiscalité des entreprises canadiennes, sur web et desktop
 
 ## Le produit
 
-**AuraTax** est une plateforme fiscale développée par **AuraSoft SARL** permettant aux comptables et aux entreprises de préparer et télétransmettre leurs déclarations fédérales, provinciales, de fiducies et internationales auprès de l'Agence du revenu du Canada (ARC) et de Revenu Québec.
+AuraTax est le logiciel fiscal qu'AuraSoft SARL développe pour les cabinets comptables et les entreprises canadiennes. On y prépare, valide et transmet les déclarations à l'Agence du revenu du Canada (ARC) et à Revenu Québec, dans le navigateur ou dans l'application desktop pour Windows, macOS et Linux. AuraTax figure sur la liste des logiciels certifiés par l'ARC pour la transmission par Internet de la T2, et sur la liste des logiciels autorisés par Revenu Québec pour la CO-17.
 
-## Déclarations et services pris en charge
+AuraTax se relie à [AuraTax Bookkeeping](/fr/projects/bookkeeping/), la suite comptable du même éditeur. Les montants GIFI d'une comptabilité tenue dans Bookkeeping remplissent directement le bilan et l'état des résultats d'une nouvelle déclaration T2 ou CO-17.
 
-- **Impôt des sociétés (T2, CO-17, AT1)** : déclaration T2 complète avec transmission par Internet des sociétés, Préremplir ma déclaration (AFR), pré-validation, transmission des pièces justificatives, CO-17 pour le Québec et AT1 pour l'Alberta (avec synchronisation automatique avec la T2 correspondante).
-- **Déclaration des fiducies (T3)** : préparation et télétransmission des déclarations de revenus des fiducies.
-- **Déclarations internationales et revenus étrangers** :
-  - **T1135** : Bilan de vérification du revenu étranger.
-  - **T1134** : Déclaration de renseignements sur les sociétés étrangères affiliées (contrôlées et non contrôlées).
-  - **T106** : Déclaration de renseignements sur les opérations avec lien de dépendance avec des non-résidents.
-  - **RC4649** : Déclaration pays par pays.
-- **Autorisations d'entreprise (RC59 / XRC59)** : demande et annulation d'autorisation d'entreprise pour les représentants via les services web de l'ARC.
+![La vue guidée d'une déclaration T2 : une étape à la fois, avec la liste des étapes à droite](../_assets/auratax-guided.webp)
+
+## Déclarations prises en charge
+
+- **Sociétés.** La T2 fédérale, la CO-17 pour le Québec et l'AT1 pour l'Alberta. Les déclarations provinciales reprennent les données de la T2 correspondante.
+- **Fiducies et sociétés de personnes.** La T3 et la T5013.
+- **Déclarations internationales.** La T1135 pour les biens étrangers, la T1134 pour les sociétés étrangères affiliées, la T106 pour les opérations avec des non-résidents et la RC4649, la déclaration pays par pays.
+- **Autres formulaires.** Les autorisations de représentant (RC59), les programmes Agri-stabilité et Agri-investissement, la taxe sur les logements sous-utilisés (UHT-2900) et l'envoi de pièces justificatives à l'ARC.
 
 ## Fonctionnalités clés
 
-- **Validation et pré-validation en temps réel** : moteur de calcul vérifiant l'interdépendance des annexes et exécutant les contrôles de pré-validation de l'ARC avant transmission.
-- **Télétransmission directe** : génération des flux XML certifiés et envoi sécurisé vers les serveurs de l'ARC et de Revenu Québec.
-- **Double déclinaison web et desktop** : plateforme SaaS en ligne et application desktop installable pour macOS et Windows.
-- **Sécurité des données financières** : chiffrement des états financiers, gestion des droits d'accès et authentification à deux facteurs.
+- **Un moteur de formulaires.** Chaque annexe décrit sa mise en page, ses calculs et ses validations. Quand un montant change, le moteur recalcule toutes les annexes qui en dépendent. La T2 compte à elle seule plus de 80 annexes et près de 300 calculs.
+- **La pré-validation avant l'envoi.** L'application exécute les règles de pré-validation de l'ARC et de Revenu Québec. Le comptable corrige une erreur avant la transmission, plutôt qu'après un rejet.
+- **Le préremplissage.** L'application récupère les données de l'ARC avec le service Préremplir ma déclaration, et importe les montants GIFI depuis AuraTax Bookkeeping.
+- **Des formulaires à jour chaque saison.** Chaque nouvelle version publiée par l'ARC arrive dans l'application avant la saison fiscale, avec ses calculs et ses validations. La T2 en est à la version 2026.1.
+- **Ask AI.** Ctrl + Espace ouvre un assistant qui voit la déclaration ouverte, avec ses annexes, ses valeurs et les erreurs restantes. Il trouve un champ, répond à partir du guide T2 de l'ARC, ou propose une modification que l'application n'applique qu'après confirmation.
+- **Une application desktop.** Elle reprend l'interface web sur Windows, macOS et Linux. Elle fonctionne avec une licence annuelle ou par programme, propose une période d'essai, démarre hors ligne et se met à jour seule.
+
+![La recherche dans tous les formulaires et champs d'une déclaration, avec Ask AI](../_assets/auratax-search.webp)
+
+![La vue formulaire de la T2, avec la liste des erreurs à corriger avant la transmission](../_assets/auratax-diagnostics.webp)
 
 ## Stack technique
 
-- **Backend** : Java Spring Boot pour les moteurs de calcul fiscal, la validation des schémas et les protocoles de transmission SOAP/REST de l'ARC et de Revenu Québec.
-- **Frontend** : Angular et TypeScript pour les assistants de saisie d'annexes, les grilles de calcul et les retours de validation instantanés.
-- **Base de données** : MongoDB pour le stockage des déclarations multi-exercices et des pistes d'audit.
-- **Tests automatisés** : suite Cypress pour valider les calculs complexes, les dépendances inter-formulaires et les flux XML.
-- **Packaging desktop** : application Electron packagée pour macOS et Windows.
+Le frontend est écrit en Angular et TypeScript, avec Angular Material. Le backend Java et Spring Boot gère le préremplissage et la transmission, et stocke les données dans MongoDB. L'application desktop est une app Electron qui gère les licences et les mises à jour.
+
+Près de 300 fichiers de tests unitaires couvrent les calculs et les validations. Cypress teste les parcours de déclaration, et Playwright teste l'application desktop.
 
 ## Mon rôle
 
-J'ai rejoint AuraSoft en février 2022 comme développeur full-stack sur les moteurs Spring Boot et l'interface Angular. En février 2024, j'ai été promu Lead Developer : j'encadre l'équipe de développement et supervise les choix d'architecture lors des campagnes fiscales annuelles de l'ARC et de Revenu Québec, tout en continuant à concevoir les moteurs de calcul.
+J'ai rejoint AuraSoft en février 2022 comme développeur full-stack, et je suis Lead Developer depuis février 2024. J'encadre l'équipe et je décide des choix d'architecture. Avant chaque saison fiscale, j'intègre les nouvelles versions des formulaires avec leurs calculs et leurs validations. Je suis le deuxième contributeur du projet, avec plus de 4 000 commits.

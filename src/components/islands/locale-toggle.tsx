@@ -15,6 +15,8 @@ const swapLocale = (target: Locale) => {
   const next = LOCALE_PREFIX_RE.test(pathname)
     ? pathname.replace(LOCALE_PREFIX_RE, `/${target}$2`)
     : `/${target}${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
+  const bar = document.getElementById('nav-progress');
+  if (bar) bar.dataset.state = 'loading';
   window.location.assign(next + search + hash);
 };
 

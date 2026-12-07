@@ -119,7 +119,7 @@ export const AppConfig = {
       fr: 'Développeur full-stack freelance',
       en: 'Freelance Full-Stack Developer',
     } as Record<Locale, string>,
-    email: 'alfredmouelle@gmail.com',
+    email: 'contact@alfredmouelle.com',
     image: '/assets/images/og.webp',
     sameAs: [
       'https://github.com/alfredmouelle',

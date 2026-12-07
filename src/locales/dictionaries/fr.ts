@@ -2,6 +2,7 @@ import type { ProjectType } from '~/schemas/contact.schema';
 
 import type {
   FaqItem,
+  PolicySection,
   ProcessStep,
   Service,
   Testimonial,
@@ -18,11 +19,20 @@ export default {
       faq: 'FAQ',
       contact: 'Contact',
     },
+    menu: {
+      open: 'Ouvrir le menu',
+      close: 'Fermer le menu',
+    },
     locales: {
       label: 'Changer de langue',
       fr: '🇫🇷 Français',
       en: '🇬🇧 Anglais',
     },
+  },
+
+  common: {
+    backToTop: 'Retour en haut',
+    privacy: 'Confidentialité',
   },
 
   theme_toggle: {
@@ -33,12 +43,12 @@ export default {
   },
 
   section_hero: {
+    role: 'Développeur full-stack',
     experience: "6+ ans d'expérience",
+    availability: 'Disponible pour des missions freelance',
     cta: 'Discutons de votre projet',
     tagline:
-      "J'aide les porteurs de projet et les équipes techniques à concevoir des applications web durables et des SaaS évolutifs, du modèle de données jusqu'à l'interface.",
-    description:
-      'Développeur full-stack freelance avec plus de 6 ans d’expérience dans la création d’applications web et de SaaS. J’aide les porteurs de projet et les équipes techniques à concevoir des systèmes fiables, du modèle de données aux interfaces, avec un code maintenable et sans dette cachée.',
+      "Je conçois l'architecture, je développe et je mets en production des applications web, mobiles et SaaS, pour des fondateurs comme pour des équipes techniques.",
     downloadCvBtn: 'Télécharger mon CV',
     comeup: {
       badge: 'Top vendeur ComeUp',
@@ -50,30 +60,32 @@ export default {
 
   section_services: {
     title: 'Services',
+    intro:
+      'Chaque mission se termine par du code livré dans votre dépôt, testé et documenté. Je prends en charge une application complète, une fonctionnalité, une API ou un audit de votre code.',
     items: [
       {
-        title: 'Application web & SaaS sur mesure',
+        title: 'Application web, mobile & SaaS',
         description:
-          "De l'idée à la mise en production : modèle de données, API, interface, paiements Stripe et déploiement. C'est ce que j'ai livré pour Rise of Africa, et pour mes propres produits Remo et SubsCopilot.",
+          "Je construis l'application complète, du modèle de données et de l'API jusqu'au déploiement, avec les paiements Stripe. L'interface est web, ou une app iOS et Android en Flutter. J'ai livré Rise of Africa, Remo et SubsCopilot, et je développe l'app mobile d'AuraTax Bookkeeping.",
         format: 'Forfait sur devis',
       },
       {
         title: "Évolution & reprise d'application",
         description:
-          "Nouvelles fonctionnalités, reprise de code legacy, refactorisation ciblée et correction de bugs. Je lis l'architecture avant de toucher au code pour éviter les régressions.",
-        format: 'Forfait ou régie',
+          "J'ajoute des fonctionnalités, je reprends du code legacy, je refactorise et je corrige les bugs. Je lis l'architecture avant de toucher au code pour éviter les régressions.",
+        format: 'Forfait, ou à partir de 400 €/jour',
       },
       {
         title: 'API & back-end',
         description:
-          "Conception d'API REST, GraphQL ou tRPC en Node.js, Laravel ou Spring Boot, intégrations tierces (Stripe, Twilio, Resend) et optimisation des requêtes lentes.",
+          "Je conçois des API REST, GraphQL ou tRPC en Node.js, Laravel ou Spring Boot. J'intègre des services comme Stripe, Twilio ou Resend, et j'optimise les requêtes lentes. Pour Jangolo, j'ai conçu une API en microservices documentée en OpenAPI.",
         format: 'Forfait sur devis',
       },
       {
         title: 'Audit de code & lead technique',
         description:
-          "Revue de code, audit d'architecture avant montée en charge et accompagnement de votre équipe, comme sur AuraTax où j'ai encadré les développeurs pendant deux ans.",
-        format: 'Audit au forfait, accompagnement en régie',
+          "Je relis votre code, j'audite l'architecture avant une montée en charge et j'accompagne votre équipe. Sur AuraTax, j'ai encadré les développeurs pendant deux ans.",
+        format: 'Forfait, ou à partir de 400 €/jour',
       },
     ] satisfies Service[],
   },
@@ -123,27 +135,27 @@ export default {
   section_process: {
     title: 'Méthode',
     intro:
-      'Je privilégie des schémas de données stricts, des interfaces directes et un code sans dette cachée, conçu pour être facilement repris et maintenu par vos équipes.',
+      'Quatre étapes, du premier message à la mise en ligne. À chaque moment, vous savez ce qui est fait, ce qui reste et ce que ça coûte.',
     steps: [
       {
-        title: 'Échange de cadrage',
+        title: 'Cadrage',
         description:
-          'Vous décrivez votre besoin, je pose les questions qui comptent : objectifs, existant, contraintes, délais. Réponse sous 24 heures.',
+          'Vous décrivez le projet. Je reviens sous 24 heures avec mes questions : objectif, existant, contraintes, échéance.',
       },
       {
-        title: 'Proposition & devis',
+        title: 'Devis',
         description:
-          'Je reviens avec un périmètre clair, les livrables, un planning et un prix fixé avant de commencer. Pas de surprise en cours de route.',
+          'Je vous envoie le périmètre, les livrables, le planning et le prix : un forfait, ou un tarif à la journée pour un accompagnement continu. Le travail commence une fois le devis validé.',
       },
       {
-        title: 'Développement itératif',
+        title: 'Développement',
         description:
-          'Livraisons régulières sur un environnement de démonstration. Je remonte les points de blocage dès leur détection, avec des solutions concrètes.',
+          "Vous suivez l'avancement sur un environnement de test, à chaque livraison. Si un point bloque, je vous le signale avec les options possibles.",
       },
       {
-        title: 'Mise en production & passation',
+        title: 'Mise en production',
         description:
-          'Déploiement automatisé, code versionné proprement et documentation concise, pour que vous ou votre équipe puissiez reprendre la main sans friction.',
+          'Je déploie, puis je vous remets le code dans votre dépôt, avec son historique et la documentation dont votre équipe a besoin pour le reprendre.',
       },
     ] satisfies ProcessStep[],
   },
@@ -152,14 +164,19 @@ export default {
     title: 'Questions fréquentes',
     items: [
       {
-        question: "Travaillez-vous avec des clients à l'étranger ?",
+        question: 'Comment travaille-t-on ensemble à distance ?',
         answer:
-          "Oui. Basé à Douala (GMT+1), je travaille en français et en anglais avec des clients en France, au Canada et en Afrique. Les horaires se recoupent facilement avec l'Europe, et je m'organise pour les points avec l'Amérique du Nord.",
+          "Je suis basé à Douala (GMT+1) et je travaille en français et en anglais avec des clients en France, au Canada et en Afrique. On échange sur vos outils habituels (email, Slack, Teams, WhatsApp…), avec des horaires qui se recoupent facilement avec l'Europe et des points aménagés pour l'Amérique du Nord. Si vous le souhaitez, je signe un NDA ou tout autre document avant que vous me présentiez le projet.",
+      },
+      {
+        question: 'Combien de temps faut-il pour un projet ?',
+        answer:
+          "Cela dépend du périmètre. Un MVP pour valider une idée se livre en quelques jours. Un SaaS complet (authentification, paiement, une dizaine d'écrans) prend 2 à 4 semaines une fois les spécifications prêtes, tests compris. Le planning précis figure dans le devis, et je vous préviens dès qu'un imprévu le décale.",
       },
       {
         question: 'Comment se passe la facturation ?',
         answer:
-          "Au forfait pour un périmètre défini, ou en régie pour un accompagnement continu. Vous pouvez aussi passer par ComeUp, qui sécurise le paiement jusqu'à la livraison.",
+          "Au forfait pour un périmètre défini, ou à la journée pour un accompagnement continu, à partir de 400 € par jour. Au forfait, un acompte d'au moins 50 % est demandé à la commande, et la livraison finale se fait à réception du solde. Vous réglez par virement bancaire, par Mobile Money ou via ComeUp, qui sécurise le paiement jusqu'à la livraison. Je facture en tant qu'entrepreneur individuel enregistré au Cameroun, sous le NIU P090017370300K. Les montants sont facturés en euros, et les frais bancaires sont à la charge du client.",
       },
       {
         question: 'Pouvez-vous reprendre un projet existant ?',
@@ -167,25 +184,20 @@ export default {
           "Oui, c'est une grande partie de mon travail. Je commence par lire l'architecture et identifier les risques, puis je propose les corrections et évolutions par ordre de priorité.",
       },
       {
-        question: 'À qui appartient le code ?',
-        answer:
-          'À vous. Le code est livré dans votre dépôt, avec son historique de commits et la documentation nécessaire pour le faire évoluer sans moi.',
-      },
-      {
         question: 'Avec quelles technologies travaillez-vous ?',
         answer:
-          "Principalement TypeScript : React, Next.js, TanStack Start, Node.js (NestJS, Express), avec PostgreSQL, MongoDB et Redis. J'interviens aussi sur Laravel, Symfony et Spring Boot.",
+          "Principalement TypeScript : React, Next.js, TanStack Start, Node.js (NestJS, Express), avec PostgreSQL, MongoDB et Redis. J'interviens aussi sur Laravel, Symfony et Spring Boot, et sur Flutter ou React Native pour les applications mobiles iOS et Android.",
       },
       {
-        question: 'Et après la livraison ?',
+        question: 'Que se passe-t-il après la livraison ?',
         answer:
-          "Je reste disponible pour corriger ce qui relève de ma livraison et pour faire évoluer l'application, ponctuellement ou dans le cadre d'un accompagnement régulier.",
+          "Le code vous appartient : il est livré dans votre dépôt, avec son historique et la documentation nécessaire pour le faire évoluer sans moi. Je reste disponible pour corriger ce qui relève de ma livraison et pour faire évoluer l'application, ponctuellement ou dans le cadre d'un accompagnement régulier.",
       },
     ] satisfies FaqItem[],
   },
 
   section_jobs: {
-    seeAll: 'Voir tout le parcours',
+    seeAll: 'Voir tout',
     present: "Aujourd'hui",
     title: 'Expérience',
     eyebrow: 'Parcours',
@@ -200,7 +212,7 @@ export default {
   },
 
   section_projects: {
-    kinds: { client: 'Client', product: 'Produit' },
+    kinds: { client: 'Client', product: 'Produit', employer: 'En interne' },
     title: 'Réalisations',
     eyebrow: 'Projets',
     description:
@@ -220,7 +232,7 @@ export default {
     title: 'Travaillons ensemble',
     eyebrow: 'Contact',
     description:
-      'Un projet en tête ou une question technique ? Envoyez-moi un message via le formulaire, je réponds sous 24 heures.',
+      'Décrivez votre projet en quelques lignes : contexte, objectif, échéance. Une question technique ponctuelle est aussi la bienvenue.',
     form: {
       fields: {
         email: 'Adresse email',
@@ -237,8 +249,7 @@ export default {
       },
       placeholders: {
         projectType: 'Choisir…',
-        message:
-          'Contexte, objectif, délai souhaité, lien vers l’existant si besoin.',
+        message: 'Lien vers l’existant, maquettes, budget envisagé…',
       },
       projectTypes: {
         'web-app': 'Application web / SaaS sur mesure',
@@ -248,8 +259,12 @@ export default {
         other: 'Autre',
       } satisfies Record<ProjectType, string>,
       note: 'Réponse sous 24h.',
+      privacy: {
+        text: 'Vos informations servent uniquement à vous répondre.',
+        link: 'Politique de confidentialité',
+      },
       messages: {
-        success: 'Message envoyé. Je vous réponds dans les plus brefs délais.',
+        success: 'Message envoyé. Je vous réponds sous 24 heures.',
         error:
           'Une erreur s’est produite lors de l’envoi de votre message. Veuillez réessayer.',
       },
@@ -257,15 +272,19 @@ export default {
   },
 
   notFound: {
-    title: '404 - Page non trouvée',
-    message: "La page que vous recherchez n'existe pas.",
-    backHome: "Retour à l'accueil",
+    title: 'Page introuvable',
+    eyebrow: 'Erreur 404',
+    message:
+      'Cette adresse ne mène à aucune page. Elle a peut-être changé, ou le lien contient une erreur.',
+    suggestions: 'Vous cherchiez peut-être :',
   },
 
   breadcrumb: {
+    label: 'Fil d’Ariane',
     home: 'Accueil',
     jobs: 'Expérience',
     projects: 'Réalisations',
+    privacy: 'Confidentialité',
   },
 
   job: {
@@ -278,11 +297,81 @@ export default {
     },
   },
 
+  privacy: {
+    title: 'Politique de confidentialité',
+    description:
+      'Quelles données alfredmouelle.com collecte, pourquoi, qui les reçoit, combien de temps elles sont conservées et comment exercer vos droits.',
+    updated: 'Mise à jour le 7 décembre 2026',
+    sections: [
+      {
+        title: 'Responsable du traitement',
+        content: [
+          'Alfred Mouelle, entrepreneur individuel basé à Douala (Cameroun), NIU P090017370300K, est responsable des données collectées sur alfredmouelle.com. Pour toute question : contact@alfredmouelle.com.',
+        ],
+      },
+      {
+        title: 'Données collectées',
+        content: [
+          [
+            'Formulaire de contact : votre nom, votre adresse email, le type de projet et votre message.',
+            'Journaux techniques : adresse IP, navigateur, page demandée, date et heure. L’hébergeur et le réseau de diffusion les enregistrent à chaque visite.',
+            'Préférence de thème : enregistrée dans le stockage local de votre navigateur. Elle ne quitte pas votre appareil.',
+          ],
+          'Le site n’utilise aucun cookie, aucun traceur publicitaire et aucun outil de suivi tiers.',
+        ],
+      },
+      {
+        title: 'Finalités et bases légales',
+        content: [
+          [
+            'Répondre à votre demande et préparer un devis. Base légale : mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).',
+            'Assurer la sécurité du site et mesurer sa fréquentation de façon agrégée. Base légale : intérêt légitime (article 6.1.f du RGPD).',
+          ],
+          'Vos données ne sont ni vendues, ni utilisées pour de la prospection, ni ajoutées à une liste de diffusion.',
+        ],
+      },
+      {
+        title: 'Destinataires',
+        content: [
+          'Seul Alfred Mouelle lit vos messages. Ces prestataires traitent les données pour son compte :',
+          [
+            'Vercel : hébergement du site.',
+            'Cloudflare : diffusion du site, protection contre les attaques et statistiques de visite agrégées, sans cookie.',
+            'Resend : envoi des messages du formulaire.',
+            'Google (Gmail) : réception et stockage des messages.',
+          ],
+          'Ces prestataires sont établis aux États-Unis. Les transferts reposent sur le cadre de protection des données UE-États-Unis (Data Privacy Framework) ou sur les clauses contractuelles types de la Commission européenne.',
+        ],
+      },
+      {
+        title: 'Durées de conservation',
+        content: [
+          [
+            'Messages du formulaire : 3 ans après le dernier échange si aucune mission n’est conclue. Si une mission est conclue, pendant la mission, puis le temps imposé par les obligations comptables et fiscales.',
+            'Journaux techniques : durée limitée fixée par Vercel et Cloudflare pour leurs besoins de sécurité.',
+          ],
+        ],
+      },
+      {
+        title: 'Vos droits',
+        content: [
+          'Vous pouvez accéder à vos données, les rectifier, les effacer, en limiter le traitement, vous opposer à leur traitement ou en demander une copie dans un format réutilisable. Écrivez à contact@alfredmouelle.com : je réponds sous un mois.',
+          'Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l’autorité de protection des données de votre pays, par exemple la CNIL en France (cnil.fr).',
+        ],
+      },
+      {
+        title: 'Liens externes',
+        content: [
+          'Les liens vers ComeUp, GitHub et LinkedIn mènent à des sites qui appliquent leur propre politique de confidentialité.',
+        ],
+      },
+    ] satisfies PolicySection[],
+  },
+
   footer: {
-    text: 'Conçu et développé par Alfred Mouelle. Tous droits réservés.',
     tagline:
-      'Développeur full-stack freelance. Je conçois des applications web et mobiles fiables et performantes.',
+      'Développeur full-stack freelance. Je conçois, développe et mets en production des applications web, mobiles et SaaS.',
     navTitle: 'Navigation',
-    socialTitle: 'Réseaux',
+    socialTitle: 'Me retrouver',
   },
 } as const;

@@ -19,3 +19,9 @@ export type FaqItem = {
   question: string;
   answer: string;
 };
+
+/** A string is a paragraph, a string array is a bulleted list. */
+export type PolicySection = {
+  title: string;
+  content: (string | string[])[];
+};

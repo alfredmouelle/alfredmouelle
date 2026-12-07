@@ -1,22 +1,24 @@
 ---
 title: "AuraTax"
-description: "A Canadian tax SaaS for preparing and electronically filing corporate, trust, and international returns with the CRA and Revenu Québec."
+description: "CRA-certified Canadian tax software, on the web and desktop, for preparing and electronically filing corporate, trust, partnership and international returns with the CRA and Revenu Québec."
 year: 2026
 role: "Lead Developer"
-kind: client
+kind: employer
 domain: "Tax SaaS"
 logo: ../_assets/logos/auratax.webp
 stacks:
-  - Spring Boot
-  - Java
   - Angular
   - TypeScript
+  - Spring Boot
+  - Java
   - MongoDB
+  - Electron
   - Cypress
+  - Playwright
 url: "https://auratax.ca"
 cover: ../_assets/auratax.webp
 featured: true
-order: 2
+order: 1
 readTime: 4
 published: true
 meta:
@@ -25,59 +27,62 @@ meta:
     - aurasoft
     - tax software
     - tax returns
-    - tax automation
-    - online tax platform
-    - tax compliance
-    - tax management
+    - electronic filing
+    - corporate tax
     - t2
     - co-17
     - at1
     - t3
+    - t5013
     - t1135
     - t1134
     - t106
     - rc4649
     - rc59
-    - corporation tax
-    - spring boot
     - angular
-    - mongodb
+    - spring boot
+    - electron
     - canada
     - canada revenue agency
+    - revenu québec
 ---
 
-# AuraTax: Canadian corporate, trust, and foreign tax filing
+# AuraTax: Canadian business tax filing, on the web and desktop
 
 ## The product
 
-**AuraTax** is a Canadian tax platform developed by **AuraSoft SARL** for accountants and enterprises to prepare and electronically file federal, provincial, trust, and international tax returns directly with the Canada Revenue Agency (CRA) and Revenu Québec.
+AuraTax is the tax software AuraSoft SARL builds for Canadian accounting firms and businesses. Users prepare, validate and file returns with the Canada Revenue Agency (CRA) and Revenu Québec, in the browser or in the desktop app for Windows, macOS and Linux. AuraTax is on the CRA's list of software certified for T2 Corporation Internet Filing, and on Revenu Québec's list of software authorized for the CO-17.
 
-## Supported returns and services
+AuraTax connects to [AuraTax Bookkeeping](/en/projects/bookkeeping/), the same publisher's bookkeeping suite. GIFI amounts from a year of bookkeeping fill the balance sheet and income statement of a new T2 or CO-17 return.
 
-- **Corporate tax (T2, CO-17, AT1)**: full T2 preparation with Corporation Internet Filing, Auto-Fill My Return (AFR), pre-validation, document attachment, Québec CO-17, and Alberta AT1 (with automatic sync to its T2 counterpart).
-- **Trust income tax (T3)**: preparation and electronic filing of trust returns and related schedules.
-- **Foreign reporting & international returns**:
-  - **T1135**: Foreign Income Verification Statement.
-  - **T1134**: Information Return Relating to Controlled and Non-Controlled Foreign Affiliates.
-  - **T106**: Information Return of Non-Arm's Length Transactions with Non-Residents.
-  - **RC4649**: Country-by-Country Report.
-- **Business authorizations (RC59 / XRC59)**: submit and cancel business consent for representatives directly through CRA web services.
+![The guided view of a T2 return: one step at a time, with the steps listed on the right](../_assets/auratax-guided.webp)
+
+## Supported returns
+
+- **Corporations.** The federal T2, the CO-17 for Québec and the AT1 for Alberta. The provincial returns take their data from the matching T2.
+- **Trusts and partnerships.** The T3 and the T5013.
+- **International returns.** The T1135 for foreign property, the T1134 for foreign affiliates, the T106 for transactions with non-residents, and the RC4649 country-by-country report.
+- **Other forms.** Representative authorizations (RC59), the AgriStability and AgriInvest programs, the Underused Housing Tax (UHT-2900), and supporting documents sent to the CRA.
 
 ## Key features
 
-- **Automated validation and pre-validation**: real-time calculation engine with cross-schedule verification and CRA pre-filing validation checks.
-- **Direct electronic transmission**: generates certified XML payloads and dispatches returns through CRA Internet Filing and Revenu Québec NetFile.
-- **Web and desktop distribution**: cloud SaaS interface paired with an offline-capable desktop application for macOS and Windows.
-- **Tax data security**: encrypted storage of financial records, role-based permissions, and multi-factor authentication.
+- **A form engine.** Each schedule describes its layout, calculations and validations. When an amount changes, the engine recalculates every schedule that depends on it. The T2 alone has more than 80 schedules and nearly 300 calculations.
+- **Pre-validation before filing.** The app runs the CRA and Revenu Québec pre-validation rules. The accountant fixes an error before filing instead of after a rejection.
+- **Prefill.** The app pulls CRA data through Auto-fill my return, and imports GIFI amounts from AuraTax Bookkeeping.
+- **Forms updated every season.** Each new version the CRA publishes reaches the app before tax season, with its calculations and validations. The T2 is at version 2026.1.
+- **Ask AI.** Ctrl + Space opens an assistant that sees the open return, with its schedules, values and outstanding errors. It finds a field, answers from the CRA T2 guide, or proposes a change that the app applies only once the user confirms it.
+- **A desktop app.** It runs the web interface on Windows, macOS and Linux. It works with a yearly or per-program license, offers a trial period, starts offline and updates itself.
+
+![Search across every form and field of a return, with Ask AI](../_assets/auratax-search.webp)
+
+![The form view of the T2, with the list of errors to fix before filing](../_assets/auratax-diagnostics.webp)
 
 ## Tech stack
 
-- **Backend**: Java Spring Boot handling tax calculation engines, schema validation, and CRA/Revenu Québec SOAP/REST transmission protocols.
-- **Frontend**: Angular and TypeScript for dynamic schedule wizards, large data grids, and live calculation updates.
-- **Database**: MongoDB storing nested multi-year return documents and audit trails.
-- **Automated testing**: Cypress suites covering calculation edge cases, cross-form dependencies, and electronic filing payloads.
-- **Desktop packaging**: Electron packaging for macOS and Windows.
+The frontend uses Angular and TypeScript, with Angular Material. The Java and Spring Boot backend handles prefill and filing, and stores data in MongoDB. The desktop app is an Electron app that manages licenses and updates.
+
+Nearly 300 unit test files cover the calculations and validations. Cypress tests the filing flows, and Playwright tests the desktop app.
 
 ## My role
 
-I joined AuraSoft in February 2022 as a full-stack developer working on Spring Boot calculation engines and Angular interfaces. In February 2024, I was promoted to Lead Developer, supervising developers and guiding technical architecture across annual CRA and Revenu Québec compliance cycles while continuing to write core tax engine code.
+I joined AuraSoft in February 2022 as a full-stack developer and have been Lead Developer since February 2024. I lead the team and make the architecture decisions. Before each tax season, I bring in the new form versions with their calculations and validations. I am the project's second-largest contributor, with more than 4,000 commits.

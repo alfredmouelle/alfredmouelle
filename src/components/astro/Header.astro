@@ -11,6 +11,7 @@ import { createScopedTranslator, normalizeLocale } from '~/locales';
 const locale = normalizeLocale(Astro.currentLocale);
 const t = createScopedTranslator(locale, 'navbar');
 const tTheme = createScopedTranslator(locale, 'theme_toggle');
+const tHero = createScopedTranslator(locale, 'section_hero');
 
 const anchors = await getHomeSectionIds(locale);
 
@@ -22,6 +23,10 @@ const navLabels = {
   process: t('links.process'),
   faq: t('links.faq'),
   contact: t('links.contact'),
+  open: t('menu.open'),
+  close: t('menu.close'),
+  availability: tHero('availability'),
+  cta: tHero('cta'),
 };
 
 const localeLabels = {
@@ -49,27 +54,30 @@ const logoSrc = '/assets/logo.svg';
     <a href={homePath} class="shrink-0 transition-opacity hover:opacity-80">
       <img
         src={logoSrc}
-        alt="Logo"
+        alt="Alfred Mouelle"
         width={35}
         height={35}
         decoding="async"
       />
     </a>
 
-    <div class="flex items-center gap-x-2">
-      <LocaleToggle
-        client:idle
-        labels={localeLabels}
-        currentLocale={locale}
-      />
+    <div
+      class="flex items-center gap-0.5 rounded border border-border/70 bg-card p-0.5 [&_button]:size-8"
+    >
+      <LocaleToggle client:idle labels={localeLabels} currentLocale={locale} />
+      <span class="h-4 w-px bg-border" aria-hidden="true"></span>
       <ThemeToggle client:idle labels={themeLabels} />
-      <MobileNav
-        client:idle
-        labels={navLabels}
-        homePath={homePath}
-        logoSrc={logoSrc}
-        anchors={anchors}
-      />
+      <span class="h-4 w-px bg-border lg:hidden" aria-hidden="true"></span>
+      <div class="contents lg:hidden">
+        <MobileNav
+          client:idle
+          labels={navLabels}
+          homePath={homePath}
+          logoSrc={logoSrc}
+          anchors={anchors}
+          cvHref={`/assets/cv/CV_MOUELLE_${locale.toUpperCase()}.pdf`}
+        />
+      </div>
     </div>
   </nav>
 </header>

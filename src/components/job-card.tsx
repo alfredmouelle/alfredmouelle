@@ -96,9 +96,9 @@ export const JobCard = ({ job, locale, labels }: JobCardProps) => {
           href={job.siteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary hover:underline underline-offset-4"
+          className="text-primary underline decoration-primary/40 underline-offset-4 transition hover:decoration-current"
         >
-          {labels.visitWebsite} &rarr;
+          {labels.visitWebsite}
         </a>
       </CardFooter>
     </Card>

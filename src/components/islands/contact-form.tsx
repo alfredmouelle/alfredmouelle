@@ -47,6 +47,7 @@ interface Labels {
   placeholders: { projectType: string; message: string };
   projectTypes: Record<ProjectType, string>;
   note?: string;
+  privacy: { text: string; link: string; href: string };
   messages: { success: string; error: string };
 }
 
@@ -101,6 +102,7 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const form = useForm<ContactRequest>({
     resolver: valibotResolver(CONTACT_SCHEMA),
+    mode: 'onTouched',
     defaultValues: { name: '', email: '', message: '' },
   });
 
@@ -212,6 +214,16 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
           aria-hidden="true"
           className="absolute -left-[9999px] size-px opacity-0"
         />
+
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {labels.privacy.text}{' '}
+          <a
+            href={labels.privacy.href}
+            className="underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current"
+          >
+            {labels.privacy.link}
+          </a>
+        </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
           {labels.note ? (

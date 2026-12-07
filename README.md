@@ -18,4 +18,4 @@ Full-stack developer based in Douala, Cameroon. Building web applications, SaaS 
 - [LinkedIn](https://www.linkedin.com/in/alfredmouelle)
 - [X](https://x.com/alfredmouelle)
 - [ComeUp](https://comeup.com/@alfredmouelle)
-- [Email](mailto:alfredmouelle@gmail.com)
+- [Email](mailto:contact@alfredmouelle.com)

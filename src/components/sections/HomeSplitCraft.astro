@@ -8,7 +8,6 @@ import ProjectIdentity from '~/components/astro/ProjectIdentity.astro';
 import { ContactForm } from '~/components/islands/contact-form';
 import { buttonVariants } from '~/components/ui/button';
 
-import { AppConfig } from '~/app.config';
 import heroAvatar from '~/assets/hero-avatar.webp';
 import type { ComeUpStats as ComeUpStatsType } from '~/lib/comeup';
 import { getHomeSectionIds } from '~/lib/home-sections';
@@ -36,8 +35,8 @@ const dict = getDictionary(locale);
 const tHero = createScopedTranslator(locale, 'section_hero');
 const tProjects = createScopedTranslator(locale, 'section_projects');
 const tContact = createScopedTranslator(locale, 'section_contact');
-
-const avatarAlt = `${AppConfig.author.name}, ${AppConfig.author.jobTitle[locale]}`;
+const tCommon = createScopedTranslator(locale, 'common');
+const privacyPath = getRelativeLocaleUrl(locale, '/privacy');
 
 const comeupLabels = {
   badge: tHero('comeup.badge'),
@@ -66,6 +65,11 @@ const contactLabels = {
   },
   projectTypes: dict.section_contact.form.projectTypes,
   note: tContact('form.note'),
+  privacy: {
+    text: tContact('form.privacy.text'),
+    link: tContact('form.privacy.link'),
+    href: privacyPath,
+  },
   messages: {
     success: tContact('form.messages.success'),
     error: tContact('form.messages.error'),
@@ -97,75 +101,96 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
 <div
   class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-12 lg:pb-16 font-sans"
 >
-  <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+  <div class="mx-auto grid max-w-2xl grid-cols-1 gap-12 lg:max-w-none lg:grid-cols-12 lg:gap-14">
     <aside
-      class="lg:col-span-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:pr-2 space-y-6"
+      class="lg:col-span-5 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:pr-2 lg:space-y-6"
     >
-      <div class="space-y-5">
-        <div class="flex flex-col items-center text-center space-y-3.5">
-          <div class="relative w-fit">
-            <div
-              class="rounded-full bg-card p-2 shadow-soft ring-1 ring-border/80"
-            >
-              <Image
-                src={heroAvatar}
-                alt={avatarAlt}
-                width={360}
-                height={360}
-                widths={[160, 240, 360]}
-                sizes="(max-width: 640px) 120px, 144px"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                class="size-28 sm:size-36 lg:size-40 rounded-full bg-background object-cover"
-              />
-            </div>
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center gap-4">
+          <div
+            class="shrink-0 rounded-full bg-card p-1.5 shadow-soft ring-1 ring-border/80"
+          >
+            <Image
+              src={heroAvatar}
+              alt=""
+              width={240}
+              height={240}
+              widths={[160, 240]}
+              sizes="(max-width: 640px) 80px, 96px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="size-20 sm:size-24 rounded-full bg-background object-cover"
+            />
           </div>
-
-          <div class="space-y-1.5 flex flex-col items-center">
-            <span
-              class="inline-block rounded bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"
-            >
-              {AppConfig.author.jobTitle[locale]}
-            </span>
+          <div class="min-w-0 space-y-1">
             <h1
               class="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
             >
               Alfred Mouelle
             </h1>
-
-            <div
-              class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground pt-1"
-            >
-              <span class="font-bold text-foreground text-sm">
-                {tHero('experience')}
-              </span>
-              <span>&middot;</span>
-              <span>Douala (GMT+1)</span>
-            </div>
+            <p class="text-sm font-semibold text-primary">{tHero('role')}</p>
           </div>
         </div>
 
-        <div class="flex justify-center">
-          <ComeUpStats stats={comeupStats} labels={comeupLabels} />
+        <div class="space-y-1 text-sm text-muted-foreground lg:text-xs">
+          <p class="flex items-center gap-1.5 font-medium text-foreground">
+            <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"
+            ></span>
+            {tHero('availability')}
+          </p>
+          <p class="pl-3.5">
+            {tHero('experience')} <span aria-hidden="true">&middot;</span> Douala
+            (GMT+1)
+          </p>
         </div>
 
-        <p
-          class="text-base leading-relaxed text-muted-foreground text-pretty text-center"
-        >
+        <ComeUpStats stats={comeupStats} labels={comeupLabels} />
+
+        <p class="text-base leading-relaxed text-foreground text-pretty">
           {tHero('tagline')}
         </p>
 
-        <a
-          href="#contact"
-          class={cn(buttonVariants(), 'flex w-full sm:mx-auto sm:w-fit')}
-        >
-          {tHero('cta')}
-        </a>
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
+          <a href="#contact" class={cn(buttonVariants(), 'flex w-full sm:w-fit')}>
+            {tHero('cta')}
+          </a>
+          <div
+            class="-mx-1 flex flex-wrap items-center gap-x-0.5 font-mono text-xs text-muted-foreground"
+          >
+            <a
+              href={`/assets/cv/CV_MOUELLE_${locale.toUpperCase()}.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current sm:min-h-6"
+            >
+              CV
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="https://github.com/alfredmouelle"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex min-h-11 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current sm:min-h-6">GitHub</a
+            >
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="https://www.linkedin.com/in/alfredmouelle"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex min-h-11 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current sm:min-h-6">LinkedIn</a
+            >
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="mailto:contact@alfredmouelle.com"
+              class="inline-flex min-h-11 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current sm:min-h-6">Email</a
+            >
+          </div>
+        </div>
 
         <nav
           data-hero-nav
-          class="hidden lg:flex flex-col gap-1 pt-2 text-xs font-medium text-muted-foreground"
+          class="hidden lg:flex flex-col pt-2 text-xs font-medium text-muted-foreground"
         >
           {
             sections.map((section) => (
@@ -174,9 +199,7 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
                 class="group flex items-center gap-2 hover:text-foreground aria-[current=true]:text-foreground transition-colors py-1"
               >
                 <span class="group-hover:translate-x-1 transition-transform">
-                  {section.id === 'projects'
-                    ? `${section.label} (${projects.length})`
-                    : section.label}
+                  {section.label}
                 </span>
               </a>
             ))
@@ -184,42 +207,13 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
         </nav>
       </div>
 
-      <div class="pt-4 border-t border-border/60 space-y-2.5">
-        <div
-          class="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-muted-foreground"
-        >
-          <a
-            href={`/assets/cv/CV_MOUELLE_${locale.toUpperCase()}.pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current"
-          >
-            CV
-          </a>
-          <span>&middot;</span>
-          <a
-            href="https://github.com/alfredmouelle"
-            target="_blank"
-            rel="noreferrer"
-            class="underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current">GitHub</a
-          >
-          <span>&middot;</span>
-          <a
-            href="https://linkedin.com/in/alfredmouelle"
-            target="_blank"
-            rel="noreferrer"
-            class="underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current">LinkedIn</a
-          >
-          <span>&middot;</span>
-          <a
-            href="mailto:alfredmouelle@gmail.com"
-            class="underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current">Email</a
-          >
-        </div>
+      <div class="hidden lg:block pt-4 border-t border-border/60">
         <p
-          class="hidden lg:block text-center font-mono text-xs text-muted-foreground/60"
+          class="font-mono text-xs text-muted-foreground/60"
         >
           &copy; {new Date().getFullYear()} Alfred Mouelle
+          <span class="ml-1.5" aria-hidden="true">&middot;</span>
+          <a href={privacyPath} class="inline-flex min-h-6 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current">{tCommon('privacy')}</a>
         </p>
       </div>
     </aside>
@@ -228,28 +222,30 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
       <section id="services" data-watched class="space-y-5 scroll-mt-28">
         <div class="flex items-center gap-2 border-b border-border/70 pb-2">
           <h2
-            class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase"
+            class="font-display text-lg sm:text-xl font-bold text-foreground uppercase"
           >
             {dict.section_services.title}
           </h2>
         </div>
 
-        <p class="text-base leading-relaxed text-foreground font-medium">
-          {tHero('description')}
+        <p class="text-base leading-relaxed text-muted-foreground">
+          {dict.section_services.intro}
         </p>
 
         {
           services.length > 0 ? (
             <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {services.map((service) => (
-                <div class="rounded border border-border/70 bg-card p-4 space-y-2">
+                <div class="flex flex-col gap-2 rounded border border-border/70 bg-card p-4">
                   <h3 class="text-sm font-bold text-foreground">
                     {service.title}
                   </h3>
                   <p class="text-sm text-muted-foreground leading-relaxed">
                     {service.description}
                   </p>
-                  <p class="font-mono text-xs text-primary">{service.format}</p>
+                  <p class="mt-auto border-t border-border/60 pt-3 text-xs font-medium text-foreground">
+                    {service.format}
+                  </p>
                 </div>
               ))}
             </div>
@@ -269,17 +265,16 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
         >
           <div class="flex items-center gap-2">
             <h2
-              class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase"
+              class="font-display text-lg sm:text-xl font-bold text-foreground uppercase"
             >
               {tProjects('title')}
             </h2>
           </div>
           <a
             href={getRelativeLocaleUrl(locale, '/projects')}
-            class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+            class="text-xs font-medium text-muted-foreground underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current"
           >
-            <span>{tProjects('showProjects')} ({projects.length})</span>
-            <span>&rarr;</span>
+            <span>{tProjects('showProjects')}</span>
           </a>
         </div>
 
@@ -350,16 +345,15 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
           <section id="experience" data-watched class="space-y-5 scroll-mt-28">
         <div class="flex items-baseline justify-between border-b border-border/70 pb-2">
           <div class="flex items-center gap-2">
-            <h2 class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
+            <h2 class="font-display text-lg sm:text-xl font-bold text-foreground uppercase">
               {dict.navbar.links.experience}
             </h2>
           </div>
             <a
               href={getRelativeLocaleUrl(locale, '/jobs')}
-              class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+              class="text-xs font-medium text-muted-foreground underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current"
             >
               <span>{dict.section_jobs.seeAll}</span>
-              <span aria-hidden="true">&rarr;</span>
             </a>
         </div>
 
@@ -395,7 +389,7 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
           <section id="testimonials" data-watched class="space-y-5 scroll-mt-28">
         <div class="flex items-baseline justify-between border-b border-border/70 pb-2">
           <div class="flex items-center gap-2">
-            <h2 class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
+            <h2 class="font-display text-lg sm:text-xl font-bold text-foreground uppercase">
               {dict.section_testimonials.title}
             </h2>
           </div>
@@ -403,12 +397,11 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
               href={comeupStats.profileUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+              class="text-xs font-medium text-muted-foreground underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current"
             >
               <span>
                 {`${comeupStats.positiveReviews} ${dict.section_testimonials.reviews} · ${comeupStats.positiveRate}% ${dict.section_hero.comeup.positive}`}
               </span>
-              <span aria-hidden="true">&rarr;</span>
             </a>
         </div>
             {testimonials.length > 0 ? (
@@ -443,7 +436,7 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
       <section id="process" data-watched class="space-y-5 scroll-mt-28">
         <div class="flex items-center gap-2 border-b border-border/70 pb-2">
           <h2
-            class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase"
+            class="font-display text-lg sm:text-xl font-bold text-foreground uppercase"
           >
             {dict.section_process.title}
           </h2>
@@ -487,20 +480,26 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
           <section id="faq" data-watched class="space-y-5 scroll-mt-28">
         <div class="flex items-center gap-2 border-b border-border/70 pb-2">
           <h2
-            class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase"
+            class="font-display text-lg sm:text-xl font-bold text-foreground uppercase"
           >
             {dict.section_faq.title}
           </h2>
         </div>
 
             {faqItems.length > 0 ? (
-              <div class="divide-y divide-border/60">
+              <div class="divide-y divide-border/70 rounded border border-border/70 bg-card">
                 {faqItems.map((item) => (
-                  <details class="group py-3">
-                    <summary class="cursor-pointer text-base font-bold text-foreground">
+                  <details class="faq-item group">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded px-4 py-3.5 text-sm font-bold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                       {item.question}
+                      <span
+                        aria-hidden="true"
+                        class="font-mono text-base font-bold text-primary transition-transform group-open:rotate-45"
+                      >
+                        +
+                      </span>
                     </summary>
-                    <p class="pt-2 text-base leading-relaxed text-muted-foreground">
+                    <p class="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">
                       {item.answer}
                     </p>
                   </details>
@@ -519,7 +518,7 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
       <section id="contact" data-watched class="space-y-6 scroll-mt-28">
         <div class="flex items-center gap-2 border-b border-border/70 pb-2">
           <h2
-            class="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase"
+            class="font-display text-lg sm:text-xl font-bold text-foreground uppercase"
           >
             {tContact('title')}
           </h2>
@@ -537,7 +536,11 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
       <footer
         class="lg:hidden border-t border-border/50 pt-8 pb-4 text-center font-mono text-xs text-muted-foreground/60"
       >
-        <p>&copy; {new Date().getFullYear()} Alfred Mouelle</p>
+        <p>
+          &copy; {new Date().getFullYear()} Alfred Mouelle
+          <span class="ml-1.5" aria-hidden="true">&middot;</span>
+          <a href={privacyPath} class="inline-flex min-h-6 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current">{tCommon('privacy')}</a>
+        </p>
       </footer>
     </main>
   </div>

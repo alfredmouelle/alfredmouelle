@@ -41,13 +41,13 @@ const { stats, labels, class: className } = Astro.props;
     )
   }
 
-  <span class="hidden text-border sm:inline" aria-hidden="true">&middot;</span>
+  <span class="hidden text-muted-foreground/50 sm:inline" aria-hidden="true">&middot;</span>
   <span class="whitespace-nowrap text-muted-foreground">
     <span class="font-semibold text-foreground">{stats.positiveReviews}</span>
     {" "}{labels.reviews}
   </span>
 
-  <span class="hidden text-border sm:inline" aria-hidden="true">&middot;</span>
+  <span class="hidden text-muted-foreground/50 sm:inline" aria-hidden="true">&middot;</span>
   <span class="whitespace-nowrap text-muted-foreground">
     <span class="font-semibold text-foreground">{stats.positiveRate}%</span>
     {" "}{labels.positive}

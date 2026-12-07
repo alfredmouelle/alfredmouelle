@@ -10,7 +10,7 @@ import Header from '~/components/astro/Header.astro';
 import { BackToTop } from '~/components/islands/back-to-top';
 
 import { cn } from '~/lib/utils';
-import { normalizeLocale } from '~/locales';
+import { createScopedTranslator, normalizeLocale } from '~/locales';
 
 interface Props {
   title?: string;
@@ -29,10 +29,11 @@ interface Props {
 
 const { showFooter = true } = Astro.props;
 const locale = normalizeLocale(Astro.currentLocale);
+const tCommon = createScopedTranslator(locale, 'common');
 ---
 
 <!doctype html>
-<html lang={locale} class="h-full scroll-smooth antialiased">
+<html lang={locale} class="h-full motion-safe:scroll-smooth antialiased">
   <head>
     <Head {...Astro.props} locale={locale} pathname={Astro.url.pathname} />
 
@@ -98,7 +99,7 @@ const locale = normalizeLocale(Astro.currentLocale);
     </main>
     {showFooter && <Footer transition:persist />}
 
-    <BackToTop client:idle transition:persist />
+    <BackToTop client:idle label={tCommon('backToTop')} transition:persist />
 
     <Toaster client:idle richColors position="top-center" transition:persist />
 
@@ -123,7 +124,6 @@ const locale = normalizeLocale(Astro.currentLocale);
       const HERO = 'services';
       const ANCHOR_EVENT = 'app:anchor-change';
       let sectionObserver: IntersectionObserver | null = null;
-      let revealObserver: IntersectionObserver | null = null;
       let isNavigatingAnchor = false;
       let anchorTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -160,39 +160,6 @@ const locale = normalizeLocale(Astro.currentLocale);
         for (const section of sections) sectionObserver.observe(section);
       };
 
-      const setupReveal = () => {
-        revealObserver?.disconnect();
-        const items = document.querySelectorAll<HTMLElement>(
-          '[data-reveal]:not(.is-revealed)'
-        );
-        if (items.length === 0) return;
-        if (!('IntersectionObserver' in window)) {
-          for (const el of items) el.classList.add('is-revealed');
-          return;
-        }
-        const viewportHeight = window.innerHeight;
-        const toObserve: HTMLElement[] = [];
-        for (const el of items) {
-          if (el.getBoundingClientRect().top < viewportHeight) {
-            el.classList.add('is-revealed');
-          } else {
-            toObserve.push(el);
-          }
-        }
-        if (toObserve.length === 0) return;
-        revealObserver = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              entry.target.classList.add('is-revealed');
-              revealObserver?.unobserve(entry.target);
-            }
-          },
-          { threshold: 0, rootMargin: '0px 0px 12% 0px' }
-        );
-        for (const el of toObserve) revealObserver.observe(el);
-      };
-
       const scrollToUrlAnchor = () => {
         const anchor =
           new URLSearchParams(window.location.search).get('anchor') ||
@@ -223,19 +190,14 @@ const locale = normalizeLocale(Astro.currentLocale);
       };
 
       window.addEventListener('scroll', syncNavbar, { passive: true });
-      window.addEventListener('prototype:variant-change', () => {
-        setupSectionObserver();
-        setupReveal();
-      });
+      window.addEventListener('prototype:variant-change', setupSectionObserver);
 
       scrollToUrlAnchor();
       setupSectionObserver();
-      setupReveal();
       syncNavbar();
       document.addEventListener('astro:page-load', () => {
         scrollToUrlAnchor();
         setupSectionObserver();
-        setupReveal();
         syncNavbar();
       });
     </script>

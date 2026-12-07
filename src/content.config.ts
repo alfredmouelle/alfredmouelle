@@ -37,7 +37,7 @@ const projects = defineCollection({
       description: z.string(),
       year: z.number(),
       role: z.string().optional(),
-      kind: z.enum(['client', 'product']),
+      kind: z.enum(['client', 'product', 'employer']),
       domain: z.string(),
       logo: image().optional(),
       stacks: z.array(z.string()).default([]),

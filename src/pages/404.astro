@@ -1,34 +1,90 @@
 ---
-import { Icon } from '~/components/icons';
-import { Button } from '~/components/ui/button';
-
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { LOCALES } from '~/locales';
+import { LOCALES, type Locale } from '~/locales';
 import en from '~/locales/dictionaries/en';
 import fr from '~/locales/dictionaries/fr';
 
 // Static 404 has no build-time locale; render default + swap strings at runtime.
-const dicts = { fr: fr.notFound, en: en.notFound } as const;
+const toLabels = (dict: typeof fr | typeof en) => ({
+  ...dict.notFound,
+  home: dict.breadcrumb.home,
+  projects: dict.navbar.links.projects,
+  experience: dict.navbar.links.experience,
+  contact: dict.navbar.links.contact,
+});
+const dicts: Record<Locale, ReturnType<typeof toLabels>> = {
+  fr: toLabels(fr),
+  en: toLabels(en),
+};
 const labels = dicts.fr;
+
+const links = [
+  { key: 'home', path: '/' },
+  { key: 'projects', path: '/projects/' },
+  { key: 'experience', path: '/jobs/' },
+  { key: 'contact', path: '/#contact' },
+] as const;
 ---
 
 <BaseLayout title={labels.title} noindex showFooter={false}>
-  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-16 lg:pb-20 font-sans flex min-h-[60vh] flex-col items-center justify-center text-center">
-    <p class="font-display text-[clamp(5rem,18vw,11rem)] leading-none text-primary/15">
-      404
-    </p>
-    <h1 class="mt-2 font-display text-2xl md:text-3xl" data-i18n="title">
-      {labels.title}
-    </h1>
-    <p class="mb-8 mt-3 max-w-md text-muted-foreground" data-i18n="message">
-      {labels.message}
-    </p>
-    <a id="not-found-home" href="/">
-      <Button>
-        <Icon name="home" className="size-4" />
-        <span data-i18n="backHome">{labels.backHome}</span>
-      </Button>
-    </a>
+  <div
+    class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 font-sans space-y-8"
+  >
+    <div class="space-y-3 border-b border-border/70 pb-6">
+      <p class="font-mono text-xs text-primary" data-i18n="eyebrow">
+        {labels.eyebrow}
+      </p>
+      <h1
+        class="font-display text-2xl font-bold text-foreground uppercase sm:text-3xl"
+        data-i18n="title"
+      >
+        {labels.title}
+      </h1>
+      <p
+        class="text-base leading-relaxed text-muted-foreground text-pretty"
+        data-i18n="message"
+      >
+        {labels.message}
+      </p>
+      <p
+        id="not-found-path"
+        class="hidden w-fit max-w-full truncate rounded border border-border/70 bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground"
+      >
+      </p>
+    </div>
+
+    <nav aria-labelledby="not-found-suggestions" class="space-y-3">
+      <p
+        id="not-found-suggestions"
+        class="text-sm font-medium text-foreground"
+        data-i18n="suggestions"
+      >
+        {labels.suggestions}
+      </p>
+      <ul
+        class="divide-y divide-border/70 overflow-hidden rounded border border-border/70 bg-card"
+      >
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={`/fr${link.path}`}
+                data-path={link.path}
+                class="flex items-center justify-between gap-4 px-4 py-3 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted/60 focus-visible:bg-muted/60"
+              >
+                <span data-i18n={link.key}>{labels[link.key]}</span>
+                <span
+                  class="truncate font-mono text-xs text-muted-foreground"
+                  data-path-label
+                >
+                  {`/fr${link.path}`}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </BaseLayout>
 
@@ -44,8 +100,18 @@ const labels = dicts.fr;
       const key = el.getAttribute('data-i18n');
       if (key && dict[key]) el.textContent = dict[key];
     });
+    document.querySelectorAll('a[data-path]').forEach((el) => {
+      const href = `/${locale}${el.getAttribute('data-path')}`;
+      el.setAttribute('href', href);
+      const label = el.querySelector('[data-path-label]');
+      if (label) label.textContent = href;
+    });
+    const path = document.getElementById('not-found-path');
+    if (path) {
+      path.textContent = location.pathname;
+      path.classList.remove('hidden');
+    }
+    document.title = document.title.replace(dicts.fr.title, dict.title);
     document.documentElement.lang = locale;
-    const home = document.getElementById('not-found-home');
-    if (home) home.setAttribute('href', `/${locale}/`);
   })();
 </script>

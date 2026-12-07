@@ -1,7 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
-import Reveal from '~/components/astro/Reveal.astro';
 import { JobCard } from '~/components/job-card';
 import {
   Breadcrumb,
@@ -14,6 +13,7 @@ import {
 import { AppConfig } from '~/app.config';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getJobSlug, getJobs } from '~/lib/jobs';
+import { breadcrumbSchema } from '~/lib/jsonld';
 import { createScopedTranslator, LOCALES, normalizeLocale } from '~/locales';
 
 export function getStaticPaths() {
@@ -36,9 +36,20 @@ const labels = {
 
 const jobs = await getJobs(locale);
 const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/jobs')}`;
+
+const jsonLd = breadcrumbSchema([
+  {
+    name: t('home'),
+    url: `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/')}`,
+  },
+  { name: t('jobs'), url: canonical },
+]);
 ---
 
-<BaseLayout title={tSection("title")} canonical={canonical}>
+<BaseLayout
+  title={tSection("title")} canonical={canonical}
+  jsonLd={jsonLd}
+>
   <div
     class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-16 lg:pb-20 font-sans"
   >
@@ -46,7 +57,10 @@ const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/jobs')}`;
       <aside
         class="lg:col-span-4 lg:sticky lg:top-24 lg:h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:pr-2 space-y-6"
       >
-        <Breadcrumb className="text-xs text-muted-foreground font-mono">
+        <Breadcrumb
+          aria-label={t("label")}
+          className="text-xs text-muted-foreground font-mono"
+        >
           <BreadcrumbList>
             <BreadcrumbItem>
               <a
@@ -68,7 +82,7 @@ const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/jobs')}`;
         <div class="space-y-2 border-b border-border/70 pb-4">
           <div class="flex items-center gap-2">
             <h1
-              class="font-display text-2xl font-bold tracking-tight text-foreground uppercase sm:text-3xl"
+              class="font-display text-2xl font-bold text-foreground uppercase sm:text-3xl"
             >
               {tSection("title")}
             </h1>
@@ -102,16 +116,10 @@ const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/jobs')}`;
       <main class="lg:col-span-8 space-y-6">
         <ul class="grid gap-5">
           {
-            jobs.map((job, index) => (
-              <Reveal
-                as="li"
-                id={getJobSlug(job)}
-                type="slide-up"
-                delay={index * 50}
-                class="scroll-mt-28"
-              >
+            jobs.map((job) => (
+              <li id={getJobSlug(job)} class="scroll-mt-28">
                 <JobCard job={job.data} locale={locale} labels={labels} />
-              </Reveal>
+              </li>
             ))
           }
         </ul>
