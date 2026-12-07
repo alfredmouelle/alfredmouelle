@@ -5,6 +5,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import ComeUpStats from '~/components/astro/ComeUpStats.astro';
 import LogoTile from '~/components/astro/LogoTile.astro';
 import ProjectIdentity from '~/components/astro/ProjectIdentity.astro';
+import ProjectYear from '~/components/astro/ProjectYear.astro';
 import { ContactForm } from '~/components/islands/contact-form';
 import { buttonVariants } from '~/components/ui/button';
 
@@ -311,7 +312,7 @@ const sections = (await getHomeSectionIds(locale)).map((id) => ({
                         {project.data.role ?? tProjects('defaultRole')}
                       </span>
                       <span class="ml-2 font-medium text-foreground">
-                        &middot; {project.data.year}
+                        &middot; <ProjectYear project={project.data} />
                       </span>
                     </div>
                   </div>

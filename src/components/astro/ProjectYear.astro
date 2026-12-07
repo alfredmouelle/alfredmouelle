@@ -1,0 +1,15 @@
+---
+import type { ProjectEntry } from '~/lib/projects';
+import { getDictionary, normalizeLocale } from '~/locales';
+
+interface Props {
+  project: ProjectEntry['data'];
+}
+
+const { project } = Astro.props;
+const { since } = getDictionary(
+  normalizeLocale(Astro.currentLocale)
+).section_projects;
+---
+
+{project.ongoing ? `${since} ${project.year}` : project.year}

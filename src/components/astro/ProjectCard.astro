@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 
 import ProjectIdentity from '~/components/astro/ProjectIdentity.astro';
+import ProjectYear from '~/components/astro/ProjectYear.astro';
 
 import type { ProjectEntry } from '~/lib/projects';
 
@@ -46,7 +47,7 @@ const stacks = project.stacks || [];
         </h3>
       </ProjectIdentity>
       <span class="font-mono text-xs font-semibold tabular-nums text-primary">
-        {project.year}
+        <ProjectYear project={project} />
       </span>
     </div>
 

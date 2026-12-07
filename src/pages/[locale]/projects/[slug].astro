@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
+import ProjectYear from '~/components/astro/ProjectYear.astro';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -165,7 +166,7 @@ const jsonLd = [
                       </span>
                     </div>
                     <span class="text-xs tabular-nums shrink-0 text-muted-foreground">
-                      {p.data.year}
+                      <ProjectYear project={p.data} />
                     </span>
                   </div>
                   <p class="text-xs font-sans line-clamp-1 text-muted-foreground/80 leading-normal">
@@ -192,7 +193,7 @@ const jsonLd = [
               <span
                 class="font-mono text-xs font-semibold tabular-nums text-primary"
               >
-                {project.data.year}
+                <ProjectYear project={project.data} />
               </span>
             </div>
             {

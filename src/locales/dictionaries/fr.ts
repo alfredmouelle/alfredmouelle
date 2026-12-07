@@ -220,6 +220,7 @@ export default {
     showProjects: 'Voir tout',
     visitWebsite: 'Visiter le site',
     defaultRole: 'Créateur',
+    since: 'Depuis',
     callout: {
       title: 'Un projet en tête ?',
       description:

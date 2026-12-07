@@ -219,6 +219,7 @@ export default {
     showProjects: 'See all',
     visitWebsite: 'Visit website',
     defaultRole: 'Creator',
+    since: 'Since',
     callout: {
       title: 'Have a project in mind?',
       description: 'Available to design and build your web or mobile product.',
