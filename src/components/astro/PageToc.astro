@@ -1,0 +1,65 @@
+---
+interface Props {
+  title: string;
+  items: { id: string; label: string; depth?: number }[];
+}
+
+const { title, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <nav aria-label={title} data-toc class="space-y-3">
+      <p class="text-xs font-semibold text-foreground">{title}</p>
+      <ul class="space-y-0.5 border-l border-border/70 text-xs">
+        {items.map((item) => (
+          <li>
+            <a
+              href={`#${item.id}`}
+              class:list={[
+                '-ml-px flex min-h-7 items-center border-l border-transparent py-1 pr-2 text-muted-foreground transition-colors hover:text-foreground aria-[current=true]:border-primary aria-[current=true]:font-medium aria-[current=true]:text-foreground',
+                (item.depth ?? 2) > 2 ? 'pl-6' : 'pl-3',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  const OFFSET = 140;
+  let frame = 0;
+
+  const sync = () => {
+    frame = 0;
+    const links = [
+      ...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a[href^="#"]'),
+    ];
+    if (links.length === 0) return;
+
+    let active = links[0];
+    for (const link of links) {
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (target && target.getBoundingClientRect().top <= OFFSET) active = link;
+    }
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) active = links[links.length - 1];
+
+    for (const link of links) {
+      if (link === active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  };
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  document.addEventListener('astro:page-load', sync);
+</script>

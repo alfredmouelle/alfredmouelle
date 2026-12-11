@@ -163,7 +163,7 @@ export const MobileNav = ({
           >
             {labels.cta}
           </Button>
-          <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
             <a
               href={cvHref}
               target="_blank"

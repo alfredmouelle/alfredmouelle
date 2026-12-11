@@ -46,14 +46,14 @@ const stacks = project.stacks || [];
           {project.title}
         </h3>
       </ProjectIdentity>
-      <span class="font-mono text-xs font-semibold tabular-nums text-primary">
+      <span class="text-sm tabular-nums text-muted-foreground">
         <ProjectYear project={project} />
       </span>
     </div>
 
     {
       project.role ? (
-        <p class="font-mono text-xs font-medium text-primary">{project.role}</p>
+        <p class="text-sm font-medium text-muted-foreground">{project.role}</p>
       ) : null
     }
 

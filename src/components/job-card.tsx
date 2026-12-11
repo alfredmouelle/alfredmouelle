@@ -59,12 +59,12 @@ export const JobCard = ({ job, locale, labels }: JobCardProps) => {
             </CardTitle>
           </div>
           {isCurrent ? (
-            <span className="rounded bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary uppercase">
+            <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
               {labels.current}
             </span>
           ) : null}
         </div>
-        <p className="mt-1 font-mono text-xs font-medium text-primary">
+        <p className="mt-1 text-sm font-medium text-muted-foreground">
           {job.position}
         </p>
         <CardDescription className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -85,7 +85,7 @@ export const JobCard = ({ job, locale, labels }: JobCardProps) => {
         </CardContent>
       ) : null}
 
-      <CardFooter className="flex flex-wrap items-center justify-between gap-2 p-5 pt-2 font-mono text-xs text-muted-foreground">
+      <CardFooter className="flex flex-wrap items-center justify-between gap-2 p-5 pt-2 text-xs tabular-nums text-muted-foreground">
         <JobDate
           startDate={job.startDate}
           endDate={job.endDate}

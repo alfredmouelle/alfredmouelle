@@ -35,6 +35,15 @@ export default {
     privacy: 'Confidentialité',
   },
 
+  shell: {
+    navigation: 'Navigation',
+    onThisPage: 'Sur cette page',
+    otherProjects: 'Autres réalisations',
+    copyLink: 'Copier le lien',
+    linkCopied: 'Lien copié',
+    copyFailed: 'Copie impossible',
+  },
+
   theme_toggle: {
     label: 'Changer de thème',
     light: 'Clair',
@@ -367,12 +376,5 @@ export default {
         ],
       },
     ] satisfies PolicySection[],
-  },
-
-  footer: {
-    tagline:
-      'Développeur full-stack freelance. Je conçois, développe et mets en production des applications web, mobiles et SaaS.',
-    navTitle: 'Navigation',
-    socialTitle: 'Me retrouver',
   },
 } as const;

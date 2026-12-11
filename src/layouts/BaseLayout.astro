@@ -4,7 +4,6 @@ import '~/styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { Toaster } from 'sonner';
 
-import Footer from '~/components/astro/Footer.astro';
 import Head from '~/components/astro/Head.astro';
 import Header from '~/components/astro/Header.astro';
 import { BackToTop } from '~/components/islands/back-to-top';
@@ -24,10 +23,10 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
-  showFooter?: boolean;
+  showHeader?: boolean;
 }
 
-const { showFooter = true } = Astro.props;
+const { showHeader = true } = Astro.props;
 const locale = normalizeLocale(Astro.currentLocale);
 const tCommon = createScopedTranslator(locale, 'common');
 ---
@@ -93,11 +92,10 @@ const tCommon = createScopedTranslator(locale, 'common');
     )}
   >
     <div id="nav-progress" aria-hidden="true" transition:persist></div>
-    <Header transition:persist />
+    {showHeader && <Header transition:persist />}
     <main class="grow" transition:animate="none">
       <slot />
     </main>
-    {showFooter && <Footer transition:persist />}
 
     <BackToTop client:idle label={tCommon('backToTop')} transition:persist />
 

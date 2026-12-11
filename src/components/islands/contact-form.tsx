@@ -227,16 +227,14 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
           {labels.note ? (
-            <p className="font-mono text-xs text-muted-foreground">
-              {labels.note}
-            </p>
+            <p className="text-xs text-muted-foreground">{labels.note}</p>
           ) : (
             <span />
           )}
           <Button
             type="submit"
             isLoading={submitting}
-            className="border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 hover:text-primary font-mono text-xs font-semibold px-5 py-2.5 shadow-xs self-end sm:self-auto"
+            className="self-end sm:self-auto"
           >
             {labels.fields.submit}
           </Button>

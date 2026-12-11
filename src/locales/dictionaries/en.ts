@@ -35,6 +35,15 @@ export default {
     privacy: 'Privacy',
   },
 
+  shell: {
+    navigation: 'Navigation',
+    onThisPage: 'On this page',
+    otherProjects: 'Other projects',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied',
+    copyFailed: 'Could not copy',
+  },
+
   theme_toggle: {
     label: 'Change theme',
     light: 'Light',
@@ -365,12 +374,5 @@ export default {
         ],
       },
     ] satisfies PolicySection[],
-  },
-
-  footer: {
-    tagline:
-      'Freelance full-stack developer. I design, build and ship web apps, mobile apps and SaaS products.',
-    navTitle: 'Navigation',
-    socialTitle: 'Find me',
   },
 } as const;

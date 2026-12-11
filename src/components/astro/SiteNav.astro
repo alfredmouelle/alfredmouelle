@@ -1,0 +1,52 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import { createScopedTranslator, normalizeLocale } from '~/locales';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = normalizeLocale(Astro.currentLocale);
+const tShell = createScopedTranslator(locale, 'shell');
+const tNav = createScopedTranslator(locale, 'navbar');
+const tBreadcrumb = createScopedTranslator(locale, 'breadcrumb');
+
+const homePath = getRelativeLocaleUrl(locale, '/');
+const pathname = Astro.url.pathname;
+const isHome = pathname.replace(/\/$/, '') === homePath.replace(/\/$/, '');
+
+const pages = [
+  { label: tBreadcrumb('home'), href: homePath, active: isHome },
+  {
+    label: tNav('links.projects'),
+    href: getRelativeLocaleUrl(locale, '/projects'),
+    active: pathname.includes('/projects'),
+  },
+  {
+    label: tNav('links.experience'),
+    href: getRelativeLocaleUrl(locale, '/jobs'),
+    active: pathname.includes('/jobs'),
+  },
+];
+---
+
+<nav aria-label={tShell('navigation')} class:list={['space-y-3', className]}>
+  <p class="text-xs font-semibold text-foreground">{tShell('navigation')}</p>
+  <ul class="space-y-0.5 border-l border-border/70 text-xs">
+    {
+      pages.map((page) => (
+        <li>
+          <a
+            href={page.href}
+            aria-current={page.active ? 'page' : undefined}
+            class="-ml-px flex min-h-7 items-center border-l border-transparent py-1 pl-3 text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+          >
+            {page.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

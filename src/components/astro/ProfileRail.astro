@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import ComeUpStats from '~/components/astro/ComeUpStats.astro';
+import SiteNav from '~/components/astro/SiteNav.astro';
+import { LocaleToggle } from '~/components/islands/locale-toggle';
+import { ThemeToggle } from '~/components/islands/theme-toggle';
+import { buttonVariants } from '~/components/ui/button';
+
+import heroAvatar from '~/assets/hero-avatar.webp';
+import { getComeUpStats } from '~/lib/comeup';
+import { cn } from '~/lib/utils';
+import { createScopedTranslator, normalizeLocale } from '~/locales';
+
+interface Props {
+  heading?: 'h1' | 'p';
+  variant?: 'rail' | 'hero';
+  navFallback?: boolean;
+  class?: string;
+}
+
+const {
+  heading = 'p',
+  variant = 'rail',
+  navFallback = false,
+  class: className,
+} = Astro.props;
+const Heading = heading;
+const isHero = variant === 'hero';
+
+const locale = normalizeLocale(Astro.currentLocale);
+const tHero = createScopedTranslator(locale, 'section_hero');
+const tNav = createScopedTranslator(locale, 'navbar');
+const tTheme = createScopedTranslator(locale, 'theme_toggle');
+const tCommon = createScopedTranslator(locale, 'common');
+
+const homePath = getRelativeLocaleUrl(locale, '/');
+const isHome =
+  Astro.url.pathname.replace(/\/$/, '') === homePath.replace(/\/$/, '');
+const contactHref = isHome ? '#contact' : `${homePath}?anchor=contact`;
+const privacyPath = getRelativeLocaleUrl(locale, '/privacy');
+const comeupStats = await getComeUpStats();
+
+const comeupLabels = {
+  badge: tHero('comeup.badge'),
+  reviews: tHero('comeup.reviews'),
+  positive: tHero('comeup.positive'),
+  viewProfile: tHero('comeup.viewProfile'),
+};
+
+const localeLabels = {
+  label: tNav('locales.label'),
+  fr: tNav('locales.fr'),
+  en: tNav('locales.en'),
+};
+
+const themeLabels = {
+  label: tTheme('label'),
+  light: tTheme('light'),
+  dark: tTheme('dark'),
+  system: tTheme('system'),
+};
+
+const socials = [
+  { label: 'CV', href: `/assets/cv/CV_MOUELLE_${locale.toUpperCase()}.pdf` },
+  { label: 'GitHub', href: 'https://github.com/alfredmouelle' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alfredmouelle' },
+  { label: 'Email', href: 'mailto:contact@alfredmouelle.com' },
+];
+
+const LINK_CLASS =
+  'inline-flex min-h-11 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current sm:min-h-10 lg:min-h-6';
+---
+
+<div
+  class={cn(
+    'flex flex-col gap-5',
+    isHero &&
+      'md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-end md:gap-x-10',
+    className
+  )}
+>
+  <div class="flex flex-col gap-5">
+  <a
+    href={homePath}
+    class="group flex items-center gap-3.5 rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  >
+    <div class="shrink-0 rounded-full bg-card p-1 shadow-soft ring-1 ring-border/80">
+      <Image
+        src={heroAvatar}
+        alt=""
+        width={160}
+        height={160}
+        widths={[96, 160]}
+        sizes="64px"
+        loading="eager"
+        decoding="async"
+        class="size-16 rounded-full bg-background object-cover"
+      />
+    </div>
+    <div class="min-w-0 space-y-0.5">
+      <Heading
+        class="font-display text-2xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary"
+      >
+        Alfred Mouelle
+      </Heading>
+      <p class="text-sm font-medium text-muted-foreground">{tHero('role')}</p>
+    </div>
+  </a>
+
+  <div class="space-y-1 text-xs text-muted-foreground">
+    <p class="flex items-center gap-1.5 font-medium text-foreground">
+      <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+      {tHero('availability')}
+    </p>
+    <p class="pl-3.5">
+      {tHero('experience')} <span aria-hidden="true">&middot;</span> Douala (GMT+1)
+    </p>
+  </div>
+
+  <ComeUpStats stats={comeupStats} labels={comeupLabels} />
+  </div>
+
+  <div class="flex flex-col gap-5">
+
+  <p class="text-sm leading-relaxed text-foreground text-pretty">
+    {tHero('tagline')}
+  </p>
+
+  <div
+    class={cn(
+      'flex flex-col gap-3',
+      isHero && 'sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5'
+    )}
+  >
+    <a
+      href={contactHref}
+      class={cn(buttonVariants(), 'w-full', isHero && 'sm:w-fit')}
+    >
+      {tHero('cta')}
+    </a>
+    <div class="-mx-1 flex flex-wrap items-center gap-x-0.5 text-xs text-muted-foreground">
+      {
+        socials.map((social, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">&middot;</span>}
+            <a
+              href={social.href}
+              target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noopener noreferrer"
+              class={LINK_CLASS}
+            >
+              {social.label}
+            </a>
+          </>
+        ))
+      }
+    </div>
+  </div>
+  </div>
+
+  {
+    !isHero && (
+      <SiteNav class:list={['border-t border-border/60 pt-5', navFallback && 'rail:hidden']} />
+    )
+  }
+
+  {
+    !isHero && (
+      <div class="mt-auto flex items-center justify-between gap-3 border-t border-border/60 pt-4">
+        <p class="text-xs text-muted-foreground/70">
+          &copy; {new Date().getFullYear()}
+          <span class="mx-1" aria-hidden="true">&middot;</span>
+          <a href={privacyPath} class={LINK_CLASS}>
+            {tCommon('privacy')}
+          </a>
+        </p>
+        <div class="flex items-center gap-0.5 rounded border border-border/70 bg-card p-0.5 [&_button]:size-8">
+          <LocaleToggle client:idle labels={localeLabels} currentLocale={locale} />
+          <span class="h-4 w-px bg-border" aria-hidden="true" />
+          <ThemeToggle client:idle labels={themeLabels} />
+        </div>
+      </div>
+    )
+  }
+</div>

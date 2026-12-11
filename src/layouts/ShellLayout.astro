@@ -1,0 +1,74 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { ComponentProps } from 'astro/types';
+
+import Header from '~/components/astro/Header.astro';
+import PageActions from '~/components/astro/PageActions.astro';
+import ProfileRail from '~/components/astro/ProfileRail.astro';
+import SiteNav from '~/components/astro/SiteNav.astro';
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { createScopedTranslator, normalizeLocale } from '~/locales';
+
+type Props = Omit<ComponentProps<typeof BaseLayout>, 'showHeader'> & {
+  profileHeading?: 'h1' | 'p';
+};
+
+const { profileHeading, ...baseProps } = Astro.props;
+const hasRail = Astro.slots.has('rail');
+const locale = normalizeLocale(Astro.currentLocale);
+const tCommon = createScopedTranslator(locale, 'common');
+---
+
+<BaseLayout {...baseProps} showHeader={false}>
+  <div class="lg:hidden">
+    <Header width="shell" />
+  </div>
+
+  <div
+    class:list={[
+      'w-full lg:grid lg:grid-cols-[26rem_minmax(0,1fr)]',
+      hasRail &&
+        'rail:grid-cols-[26rem_minmax(0,1fr)_18rem] 2xl:grid-cols-[26rem_minmax(0,1fr)_20rem]',
+    ]}
+  >
+    <aside
+      class="sticky top-0 hidden h-dvh flex-col overflow-y-auto bg-sidebar px-7 py-8 lg:flex"
+    >
+      <ProfileRail heading={profileHeading} navFallback={hasRail} class="grow" />
+    </aside>
+
+    <div class="min-w-0 px-4 pt-20 pb-12 sm:px-6 lg:px-10 lg:pt-12">
+      <div class="@container mx-auto w-full max-w-4xl">
+        <slot />
+      </div>
+
+      <footer
+        class="mt-16 border-t border-border/50 pt-8 text-center text-xs text-muted-foreground/70 lg:hidden"
+      >
+        <p>
+          &copy; {new Date().getFullYear()} Alfred Mouelle
+          <span class="ml-1.5" aria-hidden="true">&middot;</span>
+          <a
+            href={getRelativeLocaleUrl(locale, '/privacy')}
+            class="inline-flex min-h-11 items-center px-1 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-foreground hover:decoration-current"
+          >
+            {tCommon('privacy')}
+          </a>
+        </p>
+      </footer>
+    </div>
+
+    {
+      hasRail && (
+        <aside class="sticky top-0 hidden h-dvh overflow-y-auto bg-sidebar px-8 py-12 rail:block">
+          <div class="space-y-8">
+            <SiteNav />
+            <slot name="rail" />
+            <PageActions />
+          </div>
+        </aside>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
+import PageToc from '~/components/astro/PageToc.astro';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,7 +11,7 @@ import {
 } from '~/components/ui/breadcrumb';
 
 import { AppConfig } from '~/app.config';
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import ShellLayout from '~/layouts/ShellLayout.astro';
 import { breadcrumbSchema } from '~/lib/jsonld';
 import {
   createScopedTranslator,
@@ -25,7 +26,7 @@ export function getStaticPaths() {
 
 const locale = normalizeLocale(Astro.currentLocale);
 const t = createScopedTranslator(locale, 'breadcrumb');
-const { privacy } = getDictionary(locale);
+const { privacy, shell } = getDictionary(locale);
 const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/privacy')}`;
 
 const jsonLd = breadcrumbSchema([
@@ -51,23 +52,16 @@ const sections = privacy.sections.map((section, index) => ({
   id: `section-${index + 1}`,
 }));
 ---
-
-<BaseLayout
+<ShellLayout
   title={privacy.title}
   description={privacy.description}
   canonical={canonical}
   jsonLd={jsonLd}
 >
-  <div
-    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-16 lg:pb-20 font-sans"
-  >
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-      <aside
-        class="lg:col-span-4 lg:sticky lg:top-24 lg:h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:pr-2 space-y-6"
-      >
+  <div class="space-y-8 font-sans">
         <Breadcrumb
           aria-label={t("label")}
-          className="text-xs text-muted-foreground font-mono"
+          className="text-xs text-muted-foreground"
         >
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -86,36 +80,18 @@ const sections = privacy.sections.map((section, index) => ({
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-
-        <div class="space-y-2 border-b border-border/70 pb-4">
+        <div class="space-y-2">
           <h1
-            class="font-display text-2xl font-bold text-foreground uppercase sm:text-3xl"
+            class="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
           >
             {privacy.title}
           </h1>
-          <p class="font-mono text-xs text-muted-foreground">
+          <p class="text-sm text-muted-foreground">
             {privacy.updated}
           </p>
         </div>
 
-        <nav
-          aria-label={privacy.title}
-          class="hidden lg:flex flex-col gap-1 text-xs font-medium text-muted-foreground"
-        >
-          {
-            sections.map((section) => (
-              <a
-                href={`#${section.id}`}
-                class="w-fit py-1 transition-colors hover:text-foreground"
-              >
-                {section.title}
-              </a>
-            ))
-          }
-        </nav>
-      </aside>
-
-      <article class="lg:col-span-8 space-y-10">
+      <article class="space-y-10">
         {
           sections.map((section) => (
             <section id={section.id} class="scroll-mt-28 space-y-3">
@@ -150,6 +126,11 @@ const sections = privacy.sections.map((section, index) => ({
           ))
         }
       </article>
-    </div>
   </div>
-</BaseLayout>
+
+  <PageToc
+    slot="rail"
+    title={shell.onThisPage}
+    items={sections.map((section) => ({ id: section.id, label: section.title }))}
+  />
+</ShellLayout>

@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
+import PageToc from '~/components/astro/PageToc.astro';
 import ProjectCard from '~/components/astro/ProjectCard.astro';
 import {
   Breadcrumb,
@@ -11,7 +12,7 @@ import {
 } from '~/components/ui/breadcrumb';
 
 import { AppConfig } from '~/app.config';
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import ShellLayout from '~/layouts/ShellLayout.astro';
 import { breadcrumbSchema } from '~/lib/jsonld';
 import { getProjectSlug, getProjects } from '~/lib/projects';
 import { createScopedTranslator, LOCALES, normalizeLocale } from '~/locales';
@@ -23,8 +24,13 @@ export function getStaticPaths() {
 const locale = normalizeLocale(Astro.currentLocale);
 const t = createScopedTranslator(locale, 'breadcrumb');
 const tSection = createScopedTranslator(locale, 'section_projects');
+const tShell = createScopedTranslator(locale, 'shell');
 
 const projects = await getProjects(locale);
+const tocItems = projects.map((project) => ({
+  id: getProjectSlug(project),
+  label: project.data.title,
+}));
 const canonical = `${AppConfig.domain}${getRelativeLocaleUrl(locale, '/projects')}`;
 
 const jsonLd = breadcrumbSchema([
@@ -35,21 +41,11 @@ const jsonLd = breadcrumbSchema([
   { name: t('projects'), url: canonical },
 ]);
 ---
-
-<BaseLayout
-  title={tSection("title")} canonical={canonical}
-  jsonLd={jsonLd}
->
-  <div
-    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-16 lg:pb-20 font-sans"
-  >
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-      <aside
-        class="lg:col-span-4 lg:sticky lg:top-24 lg:h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:pr-2 space-y-6"
-      >
+<ShellLayout title={tSection("title")} canonical={canonical} jsonLd={jsonLd}>
+  <div class="space-y-8 font-sans">
         <Breadcrumb
           aria-label={t("label")}
-          className="text-xs text-muted-foreground font-mono"
+          className="text-xs text-muted-foreground"
         >
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -68,11 +64,10 @@ const jsonLd = breadcrumbSchema([
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-
-        <div class="space-y-2 border-b border-border/70 pb-4">
+        <div class="space-y-2">
           <div class="flex items-center gap-2">
             <h1
-              class="font-display text-2xl font-bold text-foreground uppercase sm:text-3xl"
+              class="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
             >
               {tSection("title")}
             </h1>
@@ -85,29 +80,10 @@ const jsonLd = breadcrumbSchema([
           {tSection("description")}
         </p>
 
-        <div
-          class="rounded border border-primary/20 bg-primary/5 p-4 space-y-2"
-        >
-          <p class="font-display text-xs font-bold text-foreground">
-            {tSection("callout.title")}
-          </p>
-          <p class="text-xs leading-relaxed text-muted-foreground">
-            {tSection("callout.description")}
-          </p>
-          <a
-            href={`${getRelativeLocaleUrl(locale, "/")}?anchor=contact`}
-            class="inline-block font-mono text-xs font-semibold text-primary hover:underline underline-offset-4 pt-1"
-          >
-            {tSection("callout.cta")}
-          </a>
-        </div>
-      </aside>
-
-      <main class="lg:col-span-8 space-y-6">
         <ul class="grid grid-cols-1 gap-8">
           {
             projects.map((project) => (
-              <li>
+              <li id={getProjectSlug(project)} class="scroll-mt-28">
                 <ProjectCard
                   project={project.data}
                   href={getRelativeLocaleUrl(
@@ -119,7 +95,26 @@ const jsonLd = breadcrumbSchema([
             ))
           }
         </ul>
-      </main>
-    </div>
   </div>
-</BaseLayout>
+
+  <Fragment slot="rail">
+    <PageToc title={tShell("onThisPage")} items={tocItems} />
+
+        <div
+          class="rounded border border-primary/20 bg-primary/5 p-4 space-y-2"
+        >
+          <p class="font-display text-xs font-bold text-foreground">
+            {tSection("callout.title")}
+          </p>
+          <p class="text-xs leading-relaxed text-muted-foreground">
+            {tSection("callout.description")}
+          </p>
+          <a
+            href={`${getRelativeLocaleUrl(locale, "/")}?anchor=contact`}
+            class="inline-block pt-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+          >
+            {tSection("callout.cta")}
+          </a>
+        </div>
+  </Fragment>
+</ShellLayout>

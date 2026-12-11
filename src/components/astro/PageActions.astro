@@ -1,0 +1,87 @@
+---
+import { Icon } from '~/components/icons';
+
+import { createScopedTranslator, normalizeLocale } from '~/locales';
+
+const locale = normalizeLocale(Astro.currentLocale);
+const tCommon = createScopedTranslator(locale, 'common');
+const tShell = createScopedTranslator(locale, 'shell');
+
+const ACTION_CLASS =
+  'flex min-h-7 w-full cursor-pointer items-center gap-2 rounded text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+---
+
+<div
+  data-page-actions
+  data-copy-failed={tShell('copyFailed')}
+  class="border-t border-border/60 pt-5"
+>
+  <ul class="space-y-0.5 text-xs">
+    <li>
+      <button
+        type="button"
+        data-action="copy-link"
+        data-done={tShell('linkCopied')}
+        class={ACTION_CLASS}
+      >
+        <Icon name="link" className="size-3.5" />
+        <span data-label aria-live="polite">{tShell('copyLink')}</span>
+      </button>
+    </li>
+    <li>
+      <button type="button" data-action="back-to-top" class={ACTION_CLASS}>
+        <Icon name="arrowUp" className="size-3.5" />
+        {tCommon('backToTop')}
+      </button>
+    </li>
+  </ul>
+</div>
+
+<script>
+  import { scrollBehavior } from '~/lib/utils';
+
+  const FEEDBACK_MS = 2000;
+  const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
+
+  const flash = (button: HTMLElement, message: string) => {
+    const label = button.querySelector<HTMLElement>('[data-label]');
+    if (!label) return;
+    const initial = label.dataset.initial ?? label.textContent ?? '';
+    label.dataset.initial = initial;
+    label.textContent = message;
+    clearTimeout(timers.get(button));
+    timers.set(
+      button,
+      setTimeout(() => {
+        label.textContent = initial;
+      }, FEEDBACK_MS)
+    );
+  };
+
+  const copy = async (button: HTMLElement, text: string) => {
+    const failed =
+      button.closest<HTMLElement>('[data-page-actions]')?.dataset.copyFailed ??
+      '';
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(button, button.dataset.done ?? '');
+    } catch {
+      flash(button, failed);
+    }
+  };
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLElement>('[data-action]');
+    if (!button) return;
+
+    switch (button.dataset.action) {
+      case 'back-to-top':
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        break;
+      case 'copy-link':
+        void copy(button, `${window.location.origin}${window.location.pathname}`);
+        break;
+    }
+  });
+</script>

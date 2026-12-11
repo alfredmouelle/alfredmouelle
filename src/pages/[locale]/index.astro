@@ -1,22 +1,32 @@
 ---
+import PageToc from '~/components/astro/PageToc.astro';
 import HomeSplitCraft from '~/components/sections/HomeSplitCraft.astro';
 
-import BaseLayout from '~/layouts/BaseLayout.astro';
+import ShellLayout from '~/layouts/ShellLayout.astro';
 import { getComeUpStats } from '~/lib/comeup';
+import { getHomeSectionIds } from '~/lib/home-sections';
 import { getJobs } from '~/lib/jobs';
 import { getProjects } from '~/lib/projects';
-import { LOCALES, normalizeLocale } from '~/locales';
+import { getDictionary, LOCALES, normalizeLocale } from '~/locales';
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }));
 }
 
 const locale = normalizeLocale(Astro.currentLocale);
+const dict = getDictionary(locale);
 const projects = await getProjects(locale);
 const jobs = await getJobs(locale);
 const comeupStats = await getComeUpStats();
+
+const tocItems = (await getHomeSectionIds(locale)).map((id) => ({
+  id,
+  label: dict.navbar.links[id],
+}));
 ---
 
-<BaseLayout showFooter={false}>
+<ShellLayout profileHeading="h1">
   <HomeSplitCraft projects={projects} jobs={jobs} comeupStats={comeupStats} />
-</BaseLayout>
+
+  <PageToc slot="rail" title={dict.shell.onThisPage} items={tocItems} />
+</ShellLayout>

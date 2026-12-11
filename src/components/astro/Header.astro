@@ -8,6 +8,11 @@ import { ThemeToggle } from '~/components/islands/theme-toggle';
 import { getHomeSectionIds } from '~/lib/home-sections';
 import { createScopedTranslator, normalizeLocale } from '~/locales';
 
+interface Props {
+  width?: 'default' | 'shell';
+}
+
+const { width = 'default' } = Astro.props;
 const locale = normalizeLocale(Astro.currentLocale);
 const t = createScopedTranslator(locale, 'navbar');
 const tTheme = createScopedTranslator(locale, 'theme_toggle');
@@ -48,9 +53,17 @@ const logoSrc = '/assets/logo.svg';
 
 <header
   id="site-header"
-  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300"
+  class:list={[
+    'fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300',
+    width === 'shell' && 'px-4 sm:px-6',
+  ]}
 >
-  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between">
+  <nav
+    class:list={[
+      'mx-auto flex h-16 items-center justify-between',
+      width === 'shell' ? 'max-w-4xl' : 'max-w-7xl px-4 sm:px-6 lg:px-8',
+    ]}
+  >
     <a href={homePath} class="shrink-0 transition-opacity hover:opacity-80">
       <img
         src={logoSrc}

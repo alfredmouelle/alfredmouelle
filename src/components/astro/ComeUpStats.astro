@@ -21,7 +21,7 @@ const { stats, labels, class: className } = Astro.props;
   rel="noopener noreferrer nofollow"
   aria-label={labels.viewProfile}
   class:list={[
-    "group flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded border border-border/70 bg-card px-4 py-2 text-xs font-medium text-foreground shadow-soft transition-colors hover:border-primary/40 sm:flex-nowrap sm:py-1.5",
+    "group flex w-fit max-w-full flex-nowrap items-center gap-x-2 whitespace-nowrap rounded border border-border/70 bg-card px-3 py-2 text-xs font-medium text-foreground shadow-soft transition-colors hover:border-primary/40 max-[359px]:px-2.5 max-[359px]:text-[0.6875rem] sm:gap-x-2.5 sm:px-4 sm:py-1.5",
     className,
   ]}
 >

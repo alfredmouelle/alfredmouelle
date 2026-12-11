@@ -5,12 +5,17 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --breakpoint-rail: 90rem;
+}
+
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
 
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
+  --color-sidebar: hsl(var(--sidebar));
 
   --color-popover: hsl(var(--popover));
   --color-popover-foreground: hsl(var(--popover-foreground));
@@ -63,6 +68,7 @@
     --foreground: 222 18% 14%;
     --card: 0 0% 100%;
     --card-foreground: 222 18% 14%;
+    --sidebar: 40 20% 97%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 18% 14%;
     --primary: 221 83% 53%;
@@ -97,6 +103,7 @@
     --foreground: 210 30% 96%;
     --card: 222 40% 10%;
     --card-foreground: 210 30% 96%;
+    --sidebar: 222 42% 8.5%;
     --popover: 222 40% 10%;
     --popover-foreground: 210 30% 96%;
     --primary: 217 91% 60%;
@@ -249,12 +256,26 @@
   z-index: 1;
 }
 
-/* Full-width navbar: transparent at the top, glass + hairline once scrolled. */
 #site-header.is-scrolled {
   background-color: hsl(var(--background) / 0.7);
-  border-bottom-color: hsl(var(--border) / 0.7);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+#site-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 1rem;
+  background: linear-gradient(hsl(var(--background) / 0.7), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms;
+}
+
+#site-header.is-scrolled::after {
+  opacity: 1;
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -262,6 +283,12 @@
     background-color: hsl(var(--background));
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+}
+
+@media (width >= 90rem) {
+  body:has([data-page-actions]) [data-back-to-top] {
+    display: none;
   }
 }
 
