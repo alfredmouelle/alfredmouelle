@@ -2,6 +2,7 @@ import { GitHubLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 import {
   ArrowUp,
   Briefcase,
+  CircleCheck,
   FileText,
   Globe,
   Home,
@@ -31,6 +32,7 @@ export const Icons = {
   file: FileText,
   loader: Loader2,
   home: Home,
+  circleCheck: CircleCheck,
 } as const;
 
 interface IconProps {

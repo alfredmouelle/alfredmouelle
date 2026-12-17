@@ -37,13 +37,14 @@ export const server = {
 
       try {
         const resend = getResend();
-        await resend.emails.send({
+        const { error } = await resend.emails.send({
           to: 'alfredmouelle@gmail.com',
           replyTo: input.email,
           react: ContactEmail({ ...input, projectType }),
           from: 'Mon Portfolio <infos@resend.dev>',
           subject: `[Portfolio] ${projectType} · ${input.name}`,
         });
+        if (error) throw error;
         return { success: true as const };
       } catch (error) {
         console.error(error);

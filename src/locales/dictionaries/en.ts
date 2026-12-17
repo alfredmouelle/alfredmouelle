@@ -272,7 +272,12 @@ export default {
         link: 'Privacy policy',
       },
       messages: {
-        success: 'Message sent. I will reply within 24 hours.',
+        success: {
+          title: 'Message sent',
+          description:
+            'Thanks, I will reply within 24 hours at the address you provided.',
+          again: 'Send another message',
+        },
         error:
           'An error occurred while sending your message. Please try again.',
       },

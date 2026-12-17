@@ -1,6 +1,12 @@
 import { actions } from 'astro:actions';
-import { type BaseSyntheticEvent, type ReactElement, useState } from 'react';
+import {
+  type BaseSyntheticEvent,
+  type ReactElement,
+  useRef,
+  useState,
+} from 'react';
 import { valibotResolver } from '@hookform/resolvers/valibot';
+import { flushSync } from 'react-dom';
 import {
   type ControllerRenderProps,
   type FieldPath,
@@ -16,6 +22,7 @@ import {
   type ProjectType,
 } from '~/schemas/contact.schema';
 
+import { Icon } from '~/components/icons';
 import { Button } from '~/components/ui/button';
 import {
   Form,
@@ -48,7 +55,10 @@ interface Labels {
   projectTypes: Record<ProjectType, string>;
   note?: string;
   privacy: { text: string; link: string; href: string };
-  messages: { success: string; error: string };
+  messages: {
+    success: { title: string; description: string; again: string };
+    error: string;
+  };
 }
 
 const FIELD_CLASS =
@@ -100,6 +110,8 @@ interface ContactFormProps {
 
 export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
   const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
+  const confirmationRef = useRef<HTMLHeadingElement>(null);
   const form = useForm<ContactRequest>({
     resolver: valibotResolver(CONTACT_SCHEMA),
     mode: 'onTouched',
@@ -132,7 +144,8 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
         return;
       }
       form.reset();
-      toast.success(labels.messages.success);
+      flushSync(() => setSent(true));
+      confirmationRef.current?.focus();
     } catch (err) {
       console.error(err);
       toast.error(labels.messages.error);
@@ -140,6 +153,37 @@ export function ContactForm({ labels, variant = 'default' }: ContactFormProps) {
       setSubmitting(false);
     }
   };
+
+  const sendAnother = () => {
+    flushSync(() => setSent(false));
+    form.setFocus('name');
+  };
+
+  if (sent) {
+    return (
+      <div
+        role="status"
+        className="flex flex-col items-start gap-y-4 rounded border border-border/70 bg-card/50 p-6"
+      >
+        <Icon name="circleCheck" className="size-6 text-primary" />
+        <div className="space-y-1.5">
+          <h3
+            ref={confirmationRef}
+            tabIndex={-1}
+            className="font-display text-lg font-semibold text-foreground outline-none"
+          >
+            {labels.messages.success.title}
+          </h3>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {labels.messages.success.description}
+          </p>
+        </div>
+        <Button variant="outline" onClick={sendAnother}>
+          {labels.messages.success.again}
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <Form {...form}>

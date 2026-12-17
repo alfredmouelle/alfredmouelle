@@ -274,7 +274,12 @@ export default {
         link: 'Politique de confidentialité',
       },
       messages: {
-        success: 'Message envoyé. Je vous réponds sous 24 heures.',
+        success: {
+          title: 'Message envoyé',
+          description:
+            'Merci, je vous réponds sous 24 heures à l’adresse indiquée.',
+          again: 'Envoyer un autre message',
+        },
         error:
           'Une erreur s’est produite lors de l’envoi de votre message. Veuillez réessayer.',
       },
